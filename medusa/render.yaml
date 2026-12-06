@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: bubassauro-medusa-teste
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: medusa
+    buildCommand: npm install --no-audit --no-fund --include=dev && ADMIN_CORS="$RENDER_EXTERNAL_URL" AUTH_CORS="$RENDER_EXTERNAL_URL" npm run build
+    startCommand: export ADMIN_CORS="$RENDER_EXTERNAL_URL" AUTH_CORS="$RENDER_EXTERNAL_URL,https://bubassaurovapes-pedidos.da6021217.workers.dev" && npm run migrate && cd .medusa/server && exec npm run start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.15.0"
+      - key: STORE_CORS
+        value: https://bubassaurovapes-pedidos.da6021217.workers.dev
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bubassauro-medusa-db-teste
+          property: connectionString
+databases:
+  - name: bubassauro-medusa-db-teste
+    databaseName: medusa
+    plan: free
+    region: virginia
+    ipAllowList: []
