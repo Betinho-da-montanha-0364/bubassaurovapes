@@ -235,6 +235,62 @@
     setStatus('admin-status',saved ? 'Alterações salvas neste navegador.' : 'Alterações aplicadas nesta sessão. Exporte o catálogo para guardar.');
   });
 
+  let pixPanel;
+  let pixPoll;
+  function clearPixPanel() {
+    clearTimeout(pixPoll);
+    pixPanel?.remove();
+    pixPanel = undefined;
+  }
+  function showSandboxPix(order, pix) {
+    clearPixPanel();
+    const panel = document.createElement('section');
+    pixPanel = panel;
+    panel.className = 'panel';
+    panel.setAttribute('aria-label','Pix de teste');
+    const heading = document.createElement('h3');
+    heading.textContent = 'Pix de teste da Woovi';
+    const status = document.createElement('p');
+    status.setAttribute('role','status');
+    panel.append(heading,status);
+    const update = state => {
+      status.textContent = {ACTIVE:'Aguardando confirmação no ambiente de teste.',COMPLETED:'Pix de teste confirmado pela Woovi.',EXPIRED:'O Pix de teste expirou.'}[state];
+      if (state !== 'ACTIVE') for (const control of panel.querySelectorAll('img, label')) control.remove();
+    };
+    if (pix.status === 'ACTIVE') {
+      const label = document.createElement('label');
+      label.className = 'field';
+      label.textContent = 'Pix Copia e Cola de teste';
+      const input = document.createElement('input');
+      input.readOnly = true;
+      input.value = pix.brCode || '';
+      input.addEventListener('focus',()=>input.select());
+      label.append(input);
+      if (pix.qrCodeImage) {
+        const image = document.createElement('img');
+        image.src = pix.qrCodeImage;
+        image.width = 180;
+        image.height = 180;
+        image.alt = 'QR Code Pix de teste';
+        panel.append(image);
+      }
+      panel.append(label);
+      const poll = async () => {
+        let state = 'ACTIVE';
+        try {
+          const response = await fetch(ordersApi+'/'+encodeURIComponent(order.id)+'/pix',{cache:'no-store'});
+          if (response.ok) state = (await response.json()).status;
+        } catch {}
+        if (panel !== pixPanel) return;
+        update(state);
+        if (state === 'ACTIVE' && bag.open) pixPoll = setTimeout(poll,5000);
+      };
+      pixPoll = setTimeout(poll,5000);
+    }
+    update(pix.status);
+    get('bag-status').after(panel);
+  }
+  bag.addEventListener('close',clearPixPanel);
   get('open-bag').addEventListener('click',() => {
     renderCart();
     setStatus('bag-status','');
@@ -260,6 +316,7 @@
       };
       const signature = JSON.stringify(request);
       if (pendingOrder?.signature !== signature) pendingOrder = {signature,id:crypto.randomUUID()};
+      clearPixPanel();
       submittingOrder = true;
       get('simulate-order').disabled = true;
       setStatus('bag-status','Registrando pedido simulado…');
@@ -274,6 +331,7 @@
         order.date = new Date(result.createdAt).toLocaleString('pt-BR');
         order.total = money.format(result.totalCents/100);
         setStatus('bag-status','Pedido simulado '+result.id+' registrado. Total '+order.total+'.');
+        if (result.pix && bag.open) showSandboxPix(order,result.pix);
       } catch {
         setStatus('bag-status','Não foi possível confirmar o registro. Tente novamente.');
         return;
