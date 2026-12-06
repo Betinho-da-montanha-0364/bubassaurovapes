@@ -14,3 +14,17 @@ const result = spawnSync(process.execPath, [cli, 'db:migrate'], {
 });
 if (result.error) throw result.error;
 process.exitCode = result.status ?? 1;
+
+if (process.exitCode === 0 && process.env.MEDUSA_IMPORT_ON_START === 'true' && existsSync(config)) {
+  const imported = spawnSync(process.execPath,[cli,'exec','./src/scripts/import-catalog.js'],{
+    cwd, stdio:'inherit'
+  });
+  if (imported.status !== 0) console.error('A importação de rascunhos não foi concluída. O painel continuará disponível.');
+}
+
+if (process.exitCode === 0 && process.env.MEDUSA_INITIAL_ADMIN_EMAIL && process.env.MEDUSA_INITIAL_ADMIN_PASSWORD && existsSync(config)) {
+  const admin = spawnSync(process.execPath,[cli,'user','--email',process.env.MEDUSA_INITIAL_ADMIN_EMAIL,
+    '--password',process.env.MEDUSA_INITIAL_ADMIN_PASSWORD],{cwd,stdio:'ignore'});
+  if (admin.status === 0) console.log('Administrador inicial criado.');
+  else console.log('Administrador inicial não criado. Verifique se já existe uma conta com esse e-mail.');
+}
