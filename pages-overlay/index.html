@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUBASSAUROVAPES · Protótipo de compra guiada</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05070c;color:#edf5ff;font:16px/1.5 Arial,Helvetica,sans-serif}button,input,select{font:inherit}button,a,select{touch-action:manipulation}a{color:inherit}header,main,footer{max-width:1160px;margin:auto;padding:0 24px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:78px}header>a{font-weight:850;text-decoration:none;font-size:1.25rem}nav{display:flex;gap:18px;font-size:.9rem}.hero{display:grid;grid-template-columns:1.05fr 1fr;background:#081329;color:#f5f9ff;border-radius:28px;overflow:hidden}.intro{padding:clamp(25px,6vw,72px)}h1{font-size:clamp(2.8rem,6vw,5.5rem);letter-spacing:-.075em;line-height:.95;margin:0 0 22px}h2,h3,p{margin:0 0 12px}.intro p{max-width:35ch;color:#b9cce4}.art{display:grid;place-items:center;min-height:240px;background:radial-gradient(ellipse at center,#134d9e,#081329 70%)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button,.button{display:inline-block;border:1px solid #34527b;background:#0c172a;color:#edf5ff;padding:10px 15px;border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer}.primary{background:#32d7ff;border-color:#32d7ff}button:hover,.button:hover{filter:brightness(.94)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #67e3ff;outline-offset:3px}section:not(.hero){margin:42px 0}.panel,.card,dialog{background:#0c172a;border:1px solid #223957;border-radius:20px;padding:24px}.muted{color:#aabedb}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}.toolbar input,.toolbar select{padding:10px;border:1px solid #34527b;border-radius:10px;background:#0c172a;max-width:100%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}.card strong{display:block;margin:12px 0}.card .actions{margin-top:12px}.empty{padding:16px 0}dialog{max-width:min(680px,calc(100vw - 32px));width:100%;color:inherit}dialog::backdrop{background:#030712dd}footer{padding-bottom:25px;color:#aabedb}progress{accent-color:#32d7ff;width:min(240px,100%)}@media(max-width:690px){header{flex-wrap:wrap;padding-block:12px}.hero{grid-template-columns:1fr}.art{min-height:160px}.panel,.card{padding:17px}}
+body{color-scheme:dark}
+
+.brand-name span,.card strong{color:#32d7ff}
+nav a{text-decoration-color:#34527b;text-underline-offset:5px}
+.hero{border:1px solid #1d3962}
+.primary{color:#041017}
+.art{background:radial-gradient(ellipse at 50% 55%,#164f9c,#0a1c3d 56%,#070f21 80%)}
+.art img{display:block;width:min(90%,440px);height:auto;margin:16px auto;filter:drop-shadow(0 0 22px #0b85ff55)}
+.toolbar input,.toolbar select{color:inherit}
+@media(max-width:690px){.art img{width:min(78%,320px)}}
+
+.guide-layout,.compare-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,25%);gap:18px;align-items:center}
+.guide-mascot,.compare-mascot{width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 0 12px #208bff55)}
+.guide-mascot.react{animation:mascot-react .36s ease-out}
+@keyframes mascot-react{50%{transform:translate(-7px,-6px) rotate(-3deg)}}
+.product-photo{width:100%;aspect-ratio:4/3;display:block;object-fit:contain;background:transparent;border-radius:12px;margin:0 0 14px}
+
+
+dialog{max-height:85vh;overflow:auto}
+@media(max-width:590px){.guide-layout,.compare-heading{grid-template-columns:minmax(0,1fr) 85px;gap:8px}.guide-layout:has(#quiz .grid){grid-template-columns:1fr}.guide-layout:has(#quiz .grid) .guide-mascot{width:90px;grid-row:1;justify-self:end}.guide-mascot{align-self:start}}
+@media(prefers-reduced-motion:reduce){.guide-mascot.react{animation:none}}
+[hidden]{display:none!important}
+.product-picture{margin:0 0 14px}.product-picture .product-photo{margin:0}.photo-unavailable{display:grid;place-items:center;min-height:110px;margin:0 0 14px;font-size:.85rem;text-align:center;border:1px dashed #34527b;border-radius:10px}
+
+h1,h2,h3,.brand,.card strong{font-family:"Arial Black",Arial,Helvetica,sans-serif;font-weight:900}
+h1{letter-spacing:-.055em}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:clamp(1rem,2.8vw,1.45rem);letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.brand img{width:clamp(48px,7vw,64px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 9px #19adff55)}
+@media(max-width:690px){header{row-gap:8px}}
+.photo-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}.photo-controls button{min-width:44px;min-height:44px;padding:2px 10px;font-size:1.4rem;line-height:1}.photo-count{font-variant-numeric:tabular-nums;font-size:.85rem}
+.grid > .card{min-width:0}
+.photo-thumbnails{display:flex;gap:5px;overflow-x:auto;margin-top:6px;padding:4px;scrollbar-color:#34527b transparent}
+.photo-thumbnails button{flex:0 0 44px;height:44px;padding:2px;border-radius:7px}
+.photo-thumbnails button[aria-pressed="true"]{border-color:#32d7ff;background:#14345c}
+.photo-thumbnails img{width:100%;height:100%;object-fit:contain;display:block}
+</style>
+<link rel="stylesheet" href="loja.css">
+</head>
+<body>
+<header><a class="brand" href="#" aria-label="Bubassaurovapes, início"><img src="bubassauro-cabeca.webp" alt="" width="64" height="64" fetchpriority="high"><span class="brand-name">BUBASSAURO<span>VAPES</span></span></a><nav aria-label="Navegação principal"><a href="#catalogo">Catálogo</a><a href="#guia">Guia de escolha</a><a href="#ajuda">Ajuda</a><button type="button" id="open-demo-history">Meus pedidos de teste</button><button type="button" id="open-bag">Carrinho de teste <span id="bag-count">0</span></button></nav></header>
+<main>
+<section class="hero" aria-labelledby="titulo"><div class="intro"><div class="hero-flags"><img src="bandeira-brasil.png" width="160" height="112" alt="Bandeira do Brasil"><img src="bandeira-paraguai.png" width="160" height="88" alt="Bandeira do Paraguai"></div><h1 id="titulo">Estoques constantes <em>direto do Paraguai</em></h1><p>Explore fotos e preços por modelo ou responda a três perguntas para comparar opções.</p><div class="actions"><a class="button primary" href="#catalogo">Ver catálogo</a><a class="button" href="#guia">Me ajude a escolher</a></div></div><div class="art"><img src="bubassauro.webp" width="800" height="800" alt="Bubassauro, dinossauro azul neon com óculos pixelados e um vape"></div></section>
+<dialog id="demo-history" aria-labelledby="demo-history-title"><h2 id="demo-history-title">Meus pedidos de teste</h2><p class="muted">Histórico salvo neste navegador.</p><ol id="demo-order-list"></ol><form method="dialog"><button>Fechar</button></form></dialog><section id="catalogo"><div class="section-heading"><div><h2>Catálogo</h2><p class="muted">Fotos e preços de referência dos fornecedores. Formas de pagamento e preços iniciais aparecem em cada ficha.</p></div></div><div class="actions" id="catalog-shortcuts" aria-label="Atalhos do catálogo"></div><div class="toolbar"><input id="search" type="search" placeholder="Buscar modelo" aria-label="Buscar modelo"><select id="category" aria-label="Filtrar categoria"><option value="">Todas as categorias</option></select><select id="store" aria-label="Filtrar por loja"><option value="">Todas as lojas</option></select><select id="sort-order" aria-label="Ordenar produtos"><option value="">Com foto primeiro</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome A a Z</option></select><button id="compare" disabled>Comparar (0/2)</button></div><div class="extra-filters"><label><input type="checkbox" id="favorites-only"> Somente favoritos</label>
+  <label>Marca<select id="brand-filter"><option value="">Todas as marcas</option></select></label>
+  <label><input id="stock-filter" type="checkbox"> Somente em estoque</label>
+  <button type="button" id="reset-filters">Limpar filtros</button>
+</div><div class="category-shortcuts" id="category-shortcuts" aria-label="Atalhos por categoria"></div>
+<p id="status" class="muted" role="status"></p><div class="grid" id="catalog"></div><div class="actions"><button id="load-more" hidden>Ver mais produtos</button></div></section>
+<section id="guia"><h2>Guia de escolha</h2><div class="guide-layout"><div class="panel" id="quiz"></div><img id="guide-mascot" class="guide-mascot" src="bubassauro-guia.webp" alt="Bubassauro aponta para as perguntas do guia" width="340" height="340" loading="lazy"></div></section>
+<section id="ajuda">
+  <div class="section-heading"><div><h2>Ajuda rápida</h2></div></div>
+  <details><summary>Como comparar dois produtos?</summary><p>Marque Comparar em dois cartões e abra Comparar (2/2). A tabela mostra os dados disponíveis lado a lado.</p></details>
+  <details><summary>Por que alguns preços ou fotos estão pendentes?</summary><p>O catálogo mostra o que foi confirmado nas páginas de origem. Uma foto indisponível, um preço a confirmar ou um estoque sem informação indicam uma lacuna da fonte.</p></details>
+  <details><summary>Onde encontro minhas alterações?</summary><p>Abra Editar catálogo no rodapé. O painel permite revisar pendências, aplicar preços em lote e baixar a cópia editada.</p></details>
+</section>
+</main>
+<footer><span>BUBASSAUROVAPES · Protótipo local</span><button type="button" id="open-admin">Editar catálogo</button></footer>
+<dialog id="comparison" aria-labelledby="compare-title"><div class="compare-heading"><div><h2 id="compare-title">Comparar modelos</h2><p class="muted">Veja lado a lado o preço e a disponibilidade na origem.</p></div><img class="compare-mascot" src="bubassauro-compara.webp" alt="Bubassauro analisa duas fichas de produtos" width="340" height="340" loading="lazy"></div><label class="comparison-toggle"><input id="diff-only" type="checkbox"> Mostrar só diferenças</label><div id="comparison-content"></div><form method="dialog" class="actions"><button>Fechar</button></form></dialog>
+
+<dialog id="details" aria-labelledby="details-title">
+  <div class="dialog-top"><h2 id="details-title">Produto</h2><form method="dialog"><button aria-label="Fechar ficha">×</button></form></div>
+  <div id="details-body"></div><div id="details-options"></div><p class="muted" id="details-status" role="status"></p>
+</dialog>
+<dialog id="zoom" aria-labelledby="zoom-title"><div class="dialog-top"><h2 id="zoom-title">Foto do produto</h2><form method="dialog"><button aria-label="Fechar foto ampliada">×</button></form></div><img id="zoom-image" alt=""></dialog>
+<dialog id="bag" aria-labelledby="bag-title">
+  <div class="dialog-top"><div><h2 id="bag-title">Carrinho de teste</h2><p class="muted">Explore o fluxo de pedido com um total de referência.</p></div><form method="dialog"><button aria-label="Fechar carrinho">×</button></form></div>
+  <ul id="bag-items"></ul>
+  <div class="editor-grid">
+    <label class="field">Entrega<select id="demo-delivery"><option value="0">Retirada de teste · grátis</option><option value="1500">Entrega de teste · R$ 15,00</option></select></label>
+    <label class="field">Forma de pagamento do teste<select id="demo-payment"><option>Pix de teste</option><option>Cartão de teste</option></select></label>
+  </div>
+  <p class="total"><span>Total simulado</span><span id="bag-total"></span></p>
+  <button type="button" id="simulate-order" class="primary" disabled>Simular pedido</button><p id="bag-status" class="muted" role="status"></p>
+</dialog>
+<dialog id="admin" aria-labelledby="admin-title">
+  <div class="dialog-top"><div><h2 id="admin-title">Editar catálogo</h2><p class="muted">As alterações ficam neste navegador até você exportar o catálogo.</p></div><form method="dialog"><button aria-label="Fechar painel">×</button></form></div>
+  <div class="admin-filter">
+    <label>Buscar produto<input id="admin-search" type="search" placeholder="Nome ou fornecedor"></label>
+    <label>Produto<select id="admin-product"></select></label>
+  </div>
+  <label><input id="admin-missing" type="checkbox"> Mostrar só produtos com dados pendentes</label>
+  <p id="admin-count" class="muted" role="status"></p>
+  <form id="editor-form" hidden>
+    <div class="admin-price-pair"><p class="muted" id="admin-origin"></p><p class="muted" id="admin-current-price"></p></div>
+    <label class="field">Nome do produto<input id="admin-name" maxlength="240" required></label>
+    <div class="editor-grid">
+      <label class="field">Preço em reais<input id="admin-price" type="number" min="0.01" step="0.01" placeholder="A confirmar"></label>
+      <label class="field">Estoque<select id="admin-stock"><option value="null">A confirmar</option><option value="true">Em estoque</option><option value="false">Indisponível</option></select></label>
+    </div>
+    <label class="field">Fotos do produto, um endereço HTTPS ou caminho local por linha<textarea id="admin-photos"></textarea></label>
+    <div class="actions"><button type="submit" class="primary">Salvar produto</button></div>
+  </form>
+  <div class="actions"><button type="button" id="export-catalog">Baixar catalogo.js</button><button type="button" id="undo-edit" disabled>Desfazer última edição</button></div>
+  <details class="admin-batch">
+    <summary>Revisar preços em lote</summary>
+    <p class="muted">Baixe a planilha CSV, edite a coluna preco e cole o conteúdo aqui. As mudanças são exibidas antes de salvar.</p>
+    <button type="button" id="download-prices">Baixar planilha de preços</button>
+    <label class="field">Dados CSV<textarea id="bulk-data" rows="4" placeholder="id;preco"></textarea></label>
+    <div class="actions"><button type="button" id="preview-bulk">Revisar alterações</button><button type="button" class="primary" id="save-bulk" disabled>Salvar lote</button></div>
+    <pre id="bulk-review" role="status"></pre>
+  </details>
+  <details class="admin-batch">
+    <summary>Revisar dados de fornecedores</summary>
+    <p class="muted">Baixe a base de referência ou importe uma versão mais recente no mesmo formato. Preços e fotos editados no painel são preservados.</p>
+    <div class="actions"><button type="button" id="export-source">Baixar base dos fornecedores</button></div>
+    <label class="field">Importar base atualizada<input id="source-file" type="file" accept=".json,application/json"></label>
+    <pre id="source-review" role="status"></pre>
+    <button type="button" id="apply-source" class="primary" disabled>Aplicar dados revisados</button>
+  </details>
+  <details class="admin-batch"><summary>Histórico de alterações</summary><ol id="admin-history"></ol></details>
+  <p id="admin-status" class="muted" role="status"></p>
+</dialog>
+<script src="catalogo.js"></script>
+<script>
+const questions = [
+  {title:'Que tipo de produto você procura?',options:['Pods descartáveis','Aparelhos','Líquidos','Peças e acessórios']},
+  {title:'O que importa para a sua busca?',options:['Menor preço','Em estoque','Com galeria de fotos']},
+  {title:'Quanto você pretende gastar?',options:['Até R$ 100','Até R$ 150','Até R$ 200','Qualquer valor']}
+];
+const questionByCategory = {
+  'Peças e acessórios':{title:'Qual é o modelo do aparelho?',prompt:'Digite o nome do modelo para buscar referências de compatibilidade.'},
+  'Pods descartáveis':{title:'O que importa entre os descartáveis?',options:questions[1].options},
+  'Aparelhos':{title:'O que importa entre os aparelhos?',options:questions[1].options},
+  'Líquidos':{title:'O que importa entre os líquidos?',options:questions[1].options}
+};
+const byId = id => document.getElementById(id);
+const money = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const validCatalogPrice = price => Number.isFinite(price) && price >= 0.01;
+const quiz = byId('quiz');
+const hasCatalogPhoto = item => Boolean(item?.photo || item?.photos?.some(Boolean));
+const selected = new Set();
+try {
+  const saved=JSON.parse(localStorage.getItem('bubassauro-comparacao') || '[]');
+  if (Array.isArray(saved)) for (const id of saved.filter(id=>items.some(item=>item.id===id && hasCatalogPhoto(item))).slice(0,2)) selected.add(id);
+} catch {}
+function saveSelection() {
+  try { localStorage.setItem('bubassauro-comparacao',JSON.stringify([...selected])); } catch {}
+}
+let answers = [];
+let step = 0;
+try {
+  const saved = JSON.parse(sessionStorage.getItem('escolha-catalogo-v2') || '{}');
+  if (Array.isArray(saved.answers) && Number.isInteger(saved.step) && saved.step >= 0 && saved.step <= questions.length) ({answers,step} = saved);
+} catch {}
+function save() {
+  try { sessionStorage.setItem('escolha-catalogo-v2',JSON.stringify({answers,step})); } catch {}
+}
+const safe = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function readDemoData(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+function saveDemoData(key, data) {
+  try { localStorage.setItem(key, JSON.stringify(data)); return true; } catch { return false; }
+}
+const favoriteIds = new Set(readDemoData('bubassauro-favoritos', []));
+const localRatings = readDemoData('bubassauro-avaliacoes', {});
+const favoriteLabel = id => favoriteIds.has(id) ? 'Remover dos favoritos' : 'Salvar nos favoritos';
+function catalogExtras(item) {
+  const rating = localRatings[item.id];
+  return '<div class="actions"><button type="button" data-favorite="'+item.id+'" aria-pressed="'+favoriteIds.has(item.id)+'">'+favoriteLabel(item.id)+'</button></div>'
+    +(rating && Number.isInteger(rating) && rating >= 1 && rating <= 5 ? '<p class="muted">Sua avaliação: '+rating+' de 5</p>' : '');
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-favorite]');
+  if (!button) return;
+  const id = Number(button.dataset.favorite);
+  if (favoriteIds.has(id)) favoriteIds.delete(id);
+  else favoriteIds.add(id);
+  saveDemoData('bubassauro-favoritos', [...favoriteIds]);
+  document.querySelectorAll('[data-favorite="'+id+'"]').forEach(control => {
+    control.textContent = favoriteLabel(id);
+    control.setAttribute('aria-pressed', String(favoriteIds.has(id)));
+  });
+  if (byId('favorites-only').checked) resetCatalog();
+});
+function product(item, explanation = '', showDetails = true, sources = 1) {
+  const photos = item.photos ?? (item.photo ? [item.photo] : []);
+  const controls = photos.length > 1
+    ? '<div class="photo-controls"><button type="button" data-photo-step="-1" aria-label="Foto anterior de '+safe(item.name)+'">‹</button><span class="muted photo-count" aria-live="polite">1 / '+photos.length+'</span><button type="button" data-photo-step="1" aria-label="Próxima foto de '+safe(item.name)+'">›</button></div>'
+    : '';
+  const thumbnails = photos.length > 1
+    ? '<div class="photo-thumbnails" aria-label="Miniaturas do produto">'+photos.map((path,index) =>
+      '<button type="button" data-photo-select="'+index+'" aria-pressed="'+(index === 0)+'" aria-label="Ver foto '+(index + 1)+' de '+photos.length+'"><img data-photo-src="'+safe(path)+'" alt="" width="38" height="38" loading="lazy" decoding="async"></button>').join('')+'</div>'
+    : '';
+  const photo = photos.length
+    ? '<div class="product-picture" data-photo-product="'+item.id+'" data-photo-index="0"><img class="product-photo" src="'+safe(photos[0])+'" alt="'+safe(item.name)+'" loading="lazy" decoding="async">'+thumbnails+controls+'</div>'
+    : '<p class="photo-unavailable muted">Foto original indisponível</p>';
+  const note = [item.note,item.stock === false && 'Indisponível na origem'].filter(Boolean).join(' · ');
+  const date=item.priceChecked && validCatalogPrice(item.price) && item.note !== 'Preço editado'
+    ? '<p class="muted checked-price">Verificado em '+safe(item.priceChecked.split('-').reverse().join('/'))+'</p>' : '';
+  const origin=sources>1 ? sources+' fontes · '+safe(item.category) : safe(item.store)+' · '+safe(item.category);
+  return '<article class="card">'+photo+'<p class="muted">'+origin+'</p><h3>'+safe(item.name)+'</h3><strong>'+(!validCatalogPrice(item.price) ? 'Preço a confirmar' : money.format(item.price))+'</strong>'+date+(note ? '<p class="muted">'+safe(note)+'</p>' : '')+(showDetails ? '<div class="card-actions"><button type="button" class="primary" data-details="'+item.id+'">Ver produto</button>'+explanation+'</div>' : '')+catalogExtras(item)+'</article>';
+}
+function loadThumbnails(gallery) {
+  for (const thumbnail of gallery.querySelectorAll('img[data-photo-src]')) {
+    thumbnail.src=thumbnail.dataset.photoSrc;
+    thumbnail.removeAttribute('data-photo-src');
+  }
+}
+const watchedGalleries=new Set();
+const galleryObserver=typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries=>{
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const gallery=entry.target;
+    galleryObserver.unobserve(gallery);
+    watchedGalleries.delete(gallery);
+    const cover=gallery.querySelector('.product-photo');
+    if (!cover || cover.complete) loadThumbnails(gallery);
+    else {
+      cover.addEventListener('load',()=>loadThumbnails(gallery),{once:true});
+      cover.addEventListener('error',()=>loadThumbnails(gallery),{once:true});
+    }
+  }
+},{rootMargin:'75px'}) : null;
+function observeGalleries(root) {
+  for (const gallery of watchedGalleries) {
+    if (!gallery.isConnected) { galleryObserver.unobserve(gallery); watchedGalleries.delete(gallery); }
+  }
+  for (const gallery of root.querySelectorAll?.('.product-picture:has(img[data-photo-src])') ?? []) {
+    if (galleryObserver) { watchedGalleries.add(gallery); galleryObserver.observe(gallery); }
+    else loadThumbnails(gallery);
+  }
+}
+const productsById = new Map(items.map(item => [item.id,item]));
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-photo-step],[data-photo-select]');
+  if (!button) return;
+  const gallery = button.closest('[data-photo-product]');
+  if (galleryObserver) galleryObserver.unobserve(gallery);
+  watchedGalleries.delete(gallery);
+  loadThumbnails(gallery);
+  const photos = productsById.get(Number(gallery.dataset.photoProduct)).photos;
+  const index = button.dataset.photoSelect === undefined
+    ? (Number(gallery.dataset.photoIndex) + Number(button.dataset.photoStep) + photos.length) % photos.length
+    : Number(button.dataset.photoSelect);
+  gallery.dataset.photoIndex = index;
+  gallery.querySelector('.product-photo').src = photos[index];
+  gallery.querySelector('.photo-count').textContent = (index + 1) + ' / ' + photos.length;
+  for (const thumbnail of gallery.querySelectorAll('[data-photo-select]')) {
+    thumbnail.setAttribute('aria-pressed', String(Number(thumbnail.dataset.photoSelect) === index));
+  }
+});
+document.addEventListener('error', event => {
+  const image = event.target;
+  if (!image.classList?.contains('product-photo')) return;
+  const status = document.createElement('p');
+  status.className = 'photo-unavailable muted';
+  status.textContent = 'Foto original indisponível';
+  image.parentElement.replaceWith(status);
+}, true);
+function renderQuiz(focus = false) {
+  if (step === questions.length) {
+    const budget = [100,150,200][answers[2]] ?? Infinity;
+    const category = questions[0].options[answers[0]];
+    const preference = answers[1];
+    const part = category === 'Peças e acessórios' && typeof preference === 'string' ? normalize(preference) : '';
+    const suggestions = items.filter(item => hasCatalogPhoto(item) && validCatalogPrice(item.price) && item.price <= budget && (!category || item.category === category) && (preference !== 1 || item.stock) && (preference !== 2 || item.photos?.length > 1) &&
+      (!part || normalize(item.compatibility || item.name).includes(part)))
+      .sort((a,b) => (part ? Number(Boolean(b.compatibility))-Number(Boolean(a.compatibility)) : 0) || a.price-b.price).slice(0,3);
+    const result = suggestions.map(item => {
+      const matches = [category && 'categoria escolhida',preference === 1 && 'em estoque na origem',preference === 2 && 'galeria com várias fotos',part && (item.compatibility ? 'compatibilidade informada na origem' : 'modelo citado no título. Confirme a compatibilidade'),Number.isFinite(budget) && 'dentro do orçamento'].filter(Boolean);
+      return product(item,'<span class="muted">'+(matches.length ? matches.join(' · ') : 'Opção do catálogo')+'</span>');
+    }).join('');
+    quiz.innerHTML = '<h3 tabindex="-1">Suas sugestões</h3><div class="grid">'+(result || '<p>Nenhum modelo encaixa nas suas respostas. Tente ajustar o orçamento ou a categoria.</p>')+'</div><div class="actions"><button data-quiz="back">Editar respostas</button><button data-quiz="reset">Recomeçar</button></div>';
+  } else {
+    const category = questions[0].options[answers[0]];
+    const question = step === 1 ? questionByCategory[category] ?? questions[step] : questions[step];
+    const choices = question.prompt
+      ? '<form id="quiz-model-form" class="actions"><input id="quiz-model" type="search" placeholder="Modelo do aparelho" aria-label="Modelo do aparelho" maxlength="100" value="'+safe(typeof answers[step] === 'string' ? answers[step] : '')+'" required><button class="primary">Continuar</button></form><p class="muted">'+question.prompt+'</p>'
+      : '<div class="actions">'+question.options.map((option,index) => '<button class="'+(answers[step] === index ? 'primary' : '')+'" data-quiz="'+index+'">'+option+'</button>').join('')+'</div>';
+    quiz.innerHTML = '<p class="muted">Pergunta '+(step+1)+' de '+questions.length+'</p><progress max="3" value="'+(step+1)+'" aria-label="Progresso do guia"></progress><h3 tabindex="-1">'+question.title+'</h3>'+choices+'<div class="actions">'+(step ? '<button data-quiz="back">Voltar</button>' : '')+'<button data-quiz="skip">Pular pergunta</button></div>';
+  }
+  observeGalleries(quiz);
+  if (focus) quiz.querySelector('h3').focus();
+}
+quiz.addEventListener('click', event => {
+  const action = event.target.closest('[data-quiz]')?.dataset.quiz;
+  if (action === undefined) return;
+  if (action === 'back') step--;
+  else if (action === 'reset') { answers = []; step = 0; }
+  else { if (step === 0) answers[1] = null; answers[step] = action === 'skip' ? null : Number(action); step++; }
+  save();
+  renderQuiz(true);
+  const mascot = byId('guide-mascot');
+  mascot.classList.remove('react');
+  requestAnimationFrame(() => requestAnimationFrame(() => mascot.classList.add('react')));
+});
+quiz.addEventListener('submit', event => {
+  if (event.target.id !== 'quiz-model-form') return;
+  event.preventDefault();
+  const model=byId('quiz-model').value.trim();
+  if (!model) return;
+  answers[step++]=model;
+  save();
+  renderQuiz(true);
+});
+const normalize = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const searchWords = value => normalize(value).match(/[a-z0-9]+/g) ?? [];
+const synonyms = new Map([['coil','resistencia'],['refil','cartucho'],['juices','liquido'],['juice','liquido']]);
+function oneEdit(a,b) {
+  if (Math.abs(a.length-b.length)>1) return false;
+  let i=0,j=0,errors=0;
+  while (i<a.length && j<b.length) {
+    if (a[i]===b[j]) { i++; j++; continue; }
+    if (++errors>1) return false;
+    if (a.length>=b.length) i++;
+    if (b.length>=a.length) j++;
+  }
+  return errors+(a.length-i)+(b.length-j)<=1;
+}
+function matchesQuery(item,query) {
+  const haystack=normalize([item.name,item.brand,item.sku,item.category,item.compatibility].join(' '));
+  if (!query || haystack.includes(query)) return true;
+  const words=searchWords(haystack).map(word=>synonyms.get(word) ?? word);
+  return searchWords(query).every(term => {
+    const word=synonyms.get(term) ?? term;
+    return words.some(candidate=>candidate.startsWith(word) || word.length>=4 && !/\d/.test(word) && oneEdit(candidate,word));
+  });
+}
+for (const [id,key] of [['category','category'],['store','store']]) {
+  for (const value of [...new Set(items.map(item => item[key]))].sort()) byId(id).add(new Option(value,value));
+}
+const categoryShortcuts=byId('category-shortcuts');
+categoryShortcuts.innerHTML=Array.from(byId('category').options ?? []).filter(option=>option.value && option.value !== 'Outros').map(option=>'<button type="button" data-category="'+safe(option.value)+'">'+safe(option.text)+'</button>').join('');
+categoryShortcuts.addEventListener('click',event=>{
+  const button=event.target.closest('[data-category]');
+  if (!button) return;
+  byId('category').value=button.dataset.category;
+  resetCatalog();
+});
+const pageSize = 24;
+let pageLimit = pageSize;
+function matchesCapacity(item) {
+  const selectedBand = byId('capacity-filter')?.value;
+  if (!selectedBand) return true;
+  const text = item.specs?.['Capacidade anunciada'] || item.name;
+  const match = text.match(/([0-9][0-9.,]*)\s*(k)?\s*puffs?\b/i);
+  if (!match) return false;
+  const amount = match[2] ? Number(match[1].replace(',','.'))*1000 : Number(match[1].replace(/[.,]/g,''));
+  const [min,max] = capacityBands[Number(selectedBand)];
+  return amount >= min && amount <= max;
+}
+function renderCatalog() {
+  for (const id of selected) {
+    if (!hasCatalogPhoto(productsById.get(id))) { selected.delete(id); saveSelection(); }
+  }
+  const query = normalize(byId('search').value.trim());
+  const category = byId('category').value;
+  const store = byId('store').value;
+  const order = byId('sort-order').value;
+  const brandSelect=byId('brand-filter');
+  const oldBrand=brandSelect.value;
+  const scope=items.filter(item => hasCatalogPhoto(item) && (!store || item.store === store) && (!category || item.category === category));
+  const brands=[...new Set(scope.map(item=>item.brand).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  brandSelect.innerHTML='<option value="">Todas as marcas</option>'+brands.map(brand=>'<option value="'+safe(brand)+'">'+safe(brand)+'</option>').join('');
+  brandSelect.value=brands.includes(oldBrand) ? oldBrand : '';
+  const brand=brandSelect.value;
+  const inStock=byId('stock-filter').checked;
+  const visible = scope.filter(item => (!brand || item.brand === brand) && (!inStock || item.stock === true) && (!byId('favorites-only').checked || favoriteIds.has(item.id)) && matchesCapacity(item) && matchesQuery(item,query))
+    .sort((a,b) => {
+      if (order === 'name') return a.name.localeCompare(b.name,'pt-BR');
+      if (order === 'low' || order === 'high') {
+        if (!validCatalogPrice(a.price) || !validCatalogPrice(b.price)) return Number(!validCatalogPrice(a.price))-Number(!validCatalogPrice(b.price));
+        return order === 'low' ? a.price-b.price : b.price-a.price;
+      }
+      return Number(Boolean(b.photo || b.photos?.length)) - Number(Boolean(a.photo || a.photos?.length));
+    });
+  const groups=new Map();
+  for (const item of visible) {
+    const key=item.groupKey ? 'group:'+item.groupKey : 'item:'+item.id;
+    if (!groups.has(key)) groups.set(key,{item,stores:new Set()});
+    groups.get(key).stores.add(item.store);
+  }
+  const cards=[...groups.values()];
+  byId('load-more').hidden = cards.length <= pageLimit;
+  byId('status').textContent = cards.length ? cards.length+' '+(cards.length === 1 ? 'modelo encontrado' : 'modelos encontrados') : 'Nenhum modelo encontrado.';
+  byId('catalog').innerHTML=cards.slice(0,pageLimit).map(({item,stores})=>product(item,
+    '<button data-item="'+item.id+'" aria-pressed="'+selected.has(item.id)+'" '+(selected.size===2 && !selected.has(item.id) ? 'disabled' : '')+'>'+(selected.has(item.id) ? 'Remover' : 'Comparar')+'</button>',true,stores.size)).join('');
+  observeGalleries(byId('catalog'));
+  byId('compare').textContent = 'Comparar ('+selected.size+'/2)';
+  byId('compare').disabled = selected.size !== 2;
+}
+function resetCatalog() { pageLimit = pageSize; renderCatalog(); }
+byId('search').addEventListener('input',resetCatalog);
+byId('category').addEventListener('change',resetCatalog);
+byId('store').addEventListener('change',resetCatalog);
+byId('sort-order').addEventListener('change',resetCatalog);
+byId('brand-filter').addEventListener('change',resetCatalog);
+byId('stock-filter').addEventListener('change',resetCatalog);
+byId('reset-filters').addEventListener('click',()=>{
+  for (const id of ['search','category','store','sort-order','brand-filter']) byId(id).value='';
+  byId('stock-filter').checked=false;
+  byId('favorites-only').checked = false;
+  byId('capacity-filter').value = '';
+  resetCatalog();
+  byId('search').focus();
+});
+byId('load-more').addEventListener('click', () => { pageLimit += pageSize; renderCatalog(); });
+byId('catalog').addEventListener('click',event => {
+  const button = event.target.closest('[data-item]');
+  if (!button) return;
+  const id = Number(button.dataset.item);
+  if (selected.has(id)) selected.delete(id);
+  else if (selected.size < 2) selected.add(id);
+  saveSelection();
+  renderCatalog();
+  byId('catalog').querySelector('[data-item="'+id+'"]')?.focus();
+});
+byId('compare').addEventListener('click',() => {
+  const models=items.filter(item=>selected.has(item.id) && hasCatalogPhoto(item));
+  if (models.length !== 2) return;
+  const list=Array.from(new Set(models.flatMap(item=>Object.keys(item.specs || {}))));
+  const fields=[
+    ['Fornecedor',item=>item.store],
+    ['Preço de referência',item=>!validCatalogPrice(item.price) ? 'A confirmar' : money.format(item.price)+(item.note ? ' · '+item.note : '')],
+    ['Disponibilidade',item=>item.stock === true ? 'Em estoque' : item.stock === false ? 'Indisponível' : 'A confirmar'],
+    ['Marca',item=>item.brand],
+    ['Código na origem',item=>item.sku],
+    ['Categoria',item=>item.category],
+    ['Compatibilidade',item=>item.compatibility],
+    ['Variantes',item=>item.variants?.length ? item.variants.map(variant=>variant.name).join(' · ') : ''],
+    ...list.map(field=>[field,item=>item.specs?.[field]])
+  ];
+  const cols=models.map(item=>'<th scope="col"><button type="button" data-details="'+item.id+'">'+safe(item.name)+'</button></th>').join('');
+  const lines=fields.map(([label,read])=>{
+    const values=models.map(read);
+    if (!values.some(Boolean)) return '';
+    return '<tr'+(values[0] !== values[1] ? ' class="diff"' : '')+'><th scope="row">'+safe(label)+'</th>'+values.map(value=>'<td>'+safe(value || 'Sem informação')+'</td>').join('')+'</tr>';
+  }).join('');
+  byId('comparison-content').innerHTML='<div class="table-scroll"><table><thead><tr><th scope="col">Informação</th>'+cols+'</tr></thead><tbody>'+lines+'</tbody></table></div>';
+  byId('diff-only').checked=false;
+  byId('comparison-content').classList.remove('diff-only');
+  byId('comparison').showModal();
+});
+
+byId('diff-only').addEventListener('change',event=>byId('comparison-content').classList.toggle('diff-only',event.target.checked));
+
+renderQuiz();
+renderCatalog();
+const shortcuts = byId('catalog-shortcuts');
+const capacityBands = [[1,10000], [10001,20000], [20001,30000], [30001,50000], [50001,999999]];
+shortcuts.innerHTML = '<label class="field">Capacidade<select id="capacity-filter"><option value="">Todas as faixas</option>'
+  +capacityBands.map(([min,max],index)=>'<option value="'+index+'">'+(index === 0 ? 'Até 10.000' : index === 4 ? 'Acima de 50.000' : min.toLocaleString('pt-BR')+' a '+max.toLocaleString('pt-BR'))+' puffs</option>').join('')+'</select></label>';
+const featuredBrands = ['Ignite','Elf Bar','Lost Mary','Vaporesso'].filter(brand => items.some(item => item.brand === brand));
+shortcuts.innerHTML += featuredBrands.map(brand => '<button type="button" data-brand="'+safe(brand)+'">'+safe(brand)+'</button>').join('');
+shortcuts.addEventListener('click', event => {
+  const button = event.target.closest('[data-brand]');
+  if (!button) return;
+  byId('reset-filters').click();
+  byId('brand-filter').value = button.dataset.brand;
+  resetCatalog();
+});
+byId('capacity-filter').addEventListener('change', resetCatalog);
+byId('favorites-only').addEventListener('change', resetCatalog);
+</script>
+<script src="gestao.js"></script>
+</body>
+</html>
