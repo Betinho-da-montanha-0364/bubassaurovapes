@@ -1,7 +1,6 @@
 name = "bubassaurovapes-pedidos"
 main = "worker.mjs"
 compatibility_date = "2026-11-01"
-build.command = "node prepare.mjs"
 
 [assets]
 directory = "./site"
