@@ -18,4 +18,4 @@ No painel, configure a moeda BRL e o canal de vendas, importe o CSV e confira pr
 
 A conta inicial pode ser criada na próxima implantação usando as variáveis `MEDUSA_INITIAL_ADMIN_EMAIL` e `MEDUSA_INITIAL_ADMIN_PASSWORD` na página **Environment** do serviço Render. Defina a senha diretamente no Render e remova as duas variáveis após confirmar o acesso ao Admin. O processo de criação registra apenas o resultado, sem imprimir o valor da senha.
 
-A variável `MEDUSA_IMPORT_ON_START=true` habilita a importação inicial. O script cria apenas produtos em rascunho e ignora identificadores já presentes. Os pedidos do site existente continuam no D1.
+No Render gratuito, `MEDUSA_IMPORT_BACKGROUND=true` importa até 40 novos rascunhos por execução, depois que o painel está disponível. O processo ignora identificadores já presentes. A opção `MEDUSA_IMPORT_ON_START` fica desativada nesse ambiente. Os pedidos do site existente continuam no D1.
