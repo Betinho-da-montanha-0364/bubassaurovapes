@@ -35,6 +35,7 @@ jobs:
           fi
           cp pages-overlay/index.html site/index.html
           cp pages-overlay/gestao.js site/gestao.js
+          sed -i 's|src="gestao.js"|src="gestao.js?v='"${GITHUB_SHA}"'"|' site/index.html
           test -s site/index.html
           test -s site/catalogo.js
           touch site/.nojekyll
