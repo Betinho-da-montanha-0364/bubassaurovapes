@@ -28,6 +28,9 @@ jobs:
           for part in pages-site-01.zip pages-site-02.zip pages-site-03.zip; do
             unzip -q "$part" -d site
           done
+          if [ -f pages-site-atualizacao.zip ]; then
+            unzip -oq pages-site-atualizacao.zip -d site
+          fi
           test -s site/index.html
           test -s site/catalogo.js
           touch site/.nojekyll
