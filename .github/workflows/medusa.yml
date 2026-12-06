@@ -55,12 +55,11 @@ jobs:
         run: npm run build
       - name: Validar importação de rascunhos
         run: |
-          node --input-type=module -e "import {readFileSync,writeFileSync} from 'node:fs'; const all=JSON.parse(readFileSync('outputs/catalogo.js','utf8').trim().slice(14,-1)); const fixture=[all.find(p=>p.photo && !p.variants?.length),all.find(p=>p.photo && p.variants?.length>1)]; if(fixture.some(p=>!p)) process.exit(1); writeFileSync('medusa/catalog-test.js','const items = '+JSON.stringify(fixture)+';');"
-          export MEDUSA_CATALOG_FILE="$GITHUB_WORKSPACE/medusa/catalog-test.js"
+          export MEDUSA_CATALOG_FILE="$GITHUB_WORKSPACE/outputs/catalogo.js"
           node medusa/import-catalog.mjs | tee /tmp/medusa-catalog-first.log
-          grep -F '2 rascunhos criados de 2' /tmp/medusa-catalog-first.log
+          grep -F '672 rascunhos criados de 672' /tmp/medusa-catalog-first.log
           node medusa/import-catalog.mjs | tee /tmp/medusa-catalog-retry.log
-          grep -F '0 rascunhos criados de 2' /tmp/medusa-catalog-retry.log
+          grep -F '0 rascunhos criados de 672' /tmp/medusa-catalog-retry.log
       - name: Gerar CSV para importação
         uses: actions/upload-artifact@v4
         with:
