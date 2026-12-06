@@ -43,11 +43,60 @@ h1{letter-spacing:-.055em}
 .photo-thumbnails img{width:100%;height:100%;object-fit:contain;display:block}
 </style>
 <link rel="stylesheet" href="loja.css">
+<style>
+.site-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px;min-height:84px}
+.site-header .brand{gap:9px}
+.site-header .brand img{width:52px}
+.site-header nav{justify-content:flex-end;gap:6px 12px;font-size:.84rem}
+.site-header nav a{padding-inline:5px}
+.site-header nav button{background:#081222;border-color:#223650;border-radius:9px}
+.site-header #open-bag{background:#102b40;border-color:#327383;color:#eaffff}
+.hero.hero-redesign{
+  position:relative;isolation:isolate;grid-template-columns:1.12fr 1fr;
+  min-height:0;align-items:stretch;border-radius:22px;border-color:#25405e;
+  background:radial-gradient(ellipse at 78% 62%,#12346a 0,transparent 56%),linear-gradient(125deg,#080e19,#0d1a2e)
+}
+.hero-redesign .intro{position:relative;z-index:1;align-self:center;padding:clamp(28px,5.1vw,70px) 0 clamp(32px,5.1vw,70px) clamp(24px,5.1vw,70px)}
+.hero-redesign .hero-flags{gap:8px;margin-bottom:20px}
+.hero-redesign .hero-flags img{height:22px;border-radius:3px}
+.hero-redesign .intro h1{max-width:none;margin:0 0 18px;font-size:clamp(2.4rem,5vw,4.3rem);line-height:1.04;letter-spacing:-.065em;text-wrap:initial}
+.hero-redesign .intro h1 em{margin-top:.08em;color:#45dbff}
+.hero-redesign .intro p{max-width:39ch;color:#bdcfe6;line-height:1.55}
+.hero-redesign .actions{margin-top:23px}
+.hero-redesign .actions a{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:9px 15px}
+.hero-redesign .actions .primary{color:#04131c}
+.hero-redesign .art{position:relative;isolation:isolate;min-height:0;background:none;align-self:stretch}
+.hero-redesign .art::before{
+  position:absolute;inset:0;z-index:-1;content:"";pointer-events:none;
+  background:radial-gradient(ellipse at 55% 54%,#166fe367,transparent 64%),
+    repeating-linear-gradient(0deg,transparent 0 29px,#57c5ff17 30px 31px),
+    repeating-linear-gradient(90deg,transparent 0 29px,#57c5ff17 30px 31px);
+  mask-image:radial-gradient(ellipse at 55% 54%,#000 22%,transparent 73%)
+}
+.hero-redesign .art img{width:min(100%,480px);margin:0;filter:drop-shadow(0 12px 16px #020918b3) drop-shadow(0 0 24px #1681ff73)}
+@media(max-width:900px){
+  .site-header{grid-template-columns:1fr;align-items:start;gap:4px;padding-block:10px}
+  .site-header nav{justify-content:flex-start}
+  .hero-redesign .intro{padding-left:28px}
+}
+@media(max-width:620px){
+  .site-header .brand img{width:43px}
+  .site-header nav{gap:4px 9px}
+  .site-header nav button{padding:6px 9px}
+  .hero.hero-redesign{grid-template-columns:1fr;border-radius:17px}
+  .hero-redesign .intro{padding:26px 20px 0}
+  .hero-redesign .intro h1{font-size:clamp(1.95rem,8vw,3rem)}
+  .hero-redesign .hero-flags{margin-bottom:14px}
+  .hero-redesign .actions{margin-top:16px}
+  .hero-redesign .art img{width:min(76%,310px);margin:0 auto}
+}
+</style>
+
 </head>
 <body>
-<header><a class="brand" href="#" aria-label="Bubassaurovapes, início"><img src="bubassauro-cabeca.webp" alt="" width="64" height="64" fetchpriority="high"><span class="brand-name">BUBASSAURO<span>VAPES</span></span></a><nav aria-label="Navegação principal"><a href="#catalogo">Catálogo</a><a href="#guia">Guia de escolha</a><a href="#ajuda">Central de ajuda</a><button type="button" id="open-profile">Meu perfil</button><button type="button" id="open-demo-history">Meus pedidos</button><button type="button" id="open-bag">Carrinho <span id="bag-count">0</span></button></nav></header>
+<header class="site-header"><a class="brand" href="#" aria-label="Bubassaurovapes, início"><img src="bubassauro-cabeca.webp" alt="" width="64" height="64" fetchpriority="high"><span class="brand-name">BUBASSAURO<span>VAPES</span></span></a><nav aria-label="Navegação principal"><a href="#catalogo">Catálogo</a><a href="#guia">Guia de escolha</a><a href="#ajuda">Central de ajuda</a><button type="button" id="open-profile">Meu perfil</button><button type="button" id="open-demo-history">Meus pedidos</button><button type="button" id="open-bag">Carrinho <span id="bag-count">0</span></button></nav></header>
 <main>
-<section class="hero" aria-labelledby="titulo"><div class="intro"><div class="hero-flags"><img src="bandeira-brasil.png" width="160" height="112" alt="Bandeira do Brasil"><img src="bandeira-paraguai.png" width="160" height="88" alt="Bandeira do Paraguai"></div><h1 id="titulo">Estoques constantes <em>direto do Paraguai</em></h1><p>Explore fotos e preços por modelo ou responda a três perguntas para encontrar opções.</p><div class="actions"><a class="button primary" href="#catalogo">Ver catálogo</a><a class="button" href="#guia">Me ajude a escolher</a></div></div><div class="art"><img src="bubassauro.webp" width="800" height="800" alt="Bubassauro, dinossauro azul neon com óculos pixelados e um vape"></div></section>
+<section class="hero hero-redesign" aria-labelledby="titulo"><div class="intro"><div class="hero-flags"><img src="bandeira-brasil.png" width="160" height="112" alt="Bandeira do Brasil"><img src="bandeira-paraguai.png" width="160" height="88" alt="Bandeira do Paraguai"></div><h1 id="titulo">Estoques constantes <em>direto do Paraguai</em></h1><p>Explore fotos e preços por modelo ou responda a três perguntas para encontrar opções.</p><div class="actions"><a class="button primary" href="#catalogo">Ver catálogo</a><a class="button" href="#guia">Me ajude a escolher</a></div></div><div class="art"><img src="bubassauro.webp" width="800" height="800" alt="Bubassauro, dinossauro azul neon com óculos pixelados e um vape"></div></section>
 <dialog id="demo-history" aria-labelledby="demo-history-title"><h2 id="demo-history-title">Meus pedidos</h2><p class="muted">Histórico salvo neste navegador.</p><ol id="demo-order-list"></ol><form method="dialog"><button>Fechar</button></form></dialog><section id="catalogo"><div class="section-heading"><div><h2 id="catalog-title">Catálogo</h2><p class="muted">Fotos e preços de referência dos fornecedores. Formas de pagamento e preços iniciais aparecem em cada ficha.</p></div></div><div class="actions" id="catalog-shortcuts" aria-label="Atalhos do catálogo"></div><div class="toolbar"><input id="search" type="search" placeholder="Buscar modelo" aria-label="Buscar modelo"><select id="category" aria-label="Filtrar categoria"><option value="">Todas as categorias</option></select><select id="store" aria-label="Filtrar por loja"><option value="">Todas as lojas</option></select><select id="sort-order" aria-label="Ordenar produtos"><option value="">Ignite primeiro</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome A a Z</option></select></div><div class="extra-filters"><label><input type="checkbox" id="favorites-only"> Somente favoritos</label>
   <label>Marca<select id="brand-filter"><option value="">Todas as marcas</option></select></label>
   <label><input id="stock-filter" type="checkbox"> Somente em estoque</label>
