@@ -56,10 +56,11 @@ jobs:
       - name: Validar importação de rascunhos
         run: |
           export MEDUSA_CATALOG_FILE="$GITHUB_WORKSPACE/outputs/catalogo.js"
+          expected=$(node -e "const t=require('node:fs').readFileSync(process.env.MEDUSA_CATALOG_FILE,'utf8').trim(); console.log(JSON.parse(t.slice(14,-1)).filter(p=>p.photo || p.photos?.some(Boolean)).length)")
           node medusa/import-catalog.mjs | tee /tmp/medusa-catalog-first.log
-          grep -F '672 rascunhos criados de 672' /tmp/medusa-catalog-first.log
+          grep -F "$expected rascunhos criados de $expected" /tmp/medusa-catalog-first.log
           node medusa/import-catalog.mjs | tee /tmp/medusa-catalog-retry.log
-          grep -F '0 rascunhos criados de 672' /tmp/medusa-catalog-retry.log
+          grep -F "0 rascunhos criados de $expected" /tmp/medusa-catalog-retry.log
       - name: Gerar CSV para importação
         uses: actions/upload-artifact@v4
         with:
