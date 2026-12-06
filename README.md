@@ -2,6 +2,8 @@
 
 Catálogo em HTML, CSS e JavaScript com busca, filtros, galerias, favoritos, guia de escolha e carrinho.
 
+**Desenvolvimento congelado em 06/12/2026.** Consulte o [registro da versão, orçamento e pendências](CONGELAMENTO.md).
+
 ## Endereços
 
 | Versão | Onde ficam os pedidos |
