@@ -81,6 +81,7 @@ export default async function importDraftCatalog({ container }: ExecArgs) {
     if (!pending.length) continue
     await createProductsWorkflow(container).run({input:{products:pending}})
     imported += pending.length
+    logger.info('Rascunhos criados nesta execução: '+imported+' de até '+drafts.length+'.')
   }
   logger.info('Catálogo Medusa: '+imported+' rascunhos criados de '+drafts.length+' registros.')
 }
