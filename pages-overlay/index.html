@@ -182,7 +182,7 @@ document.addEventListener('click', event => {
   });
   if (byId('favorites-only').checked) resetCatalog();
 });
-function product(item, explanation = '', showDetails = true, sources = 1) {
+function product(item, explanation = '', showDetails = true) {
   const photos = item.photos ?? (item.photo ? [item.photo] : []);
   const controls = photos.length > 1
     ? '<div class="photo-controls"><button type="button" data-photo-step="-1" aria-label="Foto anterior de '+safe(item.name)+'">‹</button><span class="muted photo-count" aria-live="polite">1 / '+photos.length+'</span><button type="button" data-photo-step="1" aria-label="Próxima foto de '+safe(item.name)+'">›</button></div>'
@@ -197,7 +197,7 @@ function product(item, explanation = '', showDetails = true, sources = 1) {
   const note = [item.note,item.stock === false && 'Indisponível na origem'].filter(Boolean).join(' · ');
   const date=item.priceChecked && validCatalogPrice(item.price) && item.note !== 'Preço editado'
     ? '<p class="muted checked-price">Verificado em '+safe(item.priceChecked.split('-').reverse().join('/'))+'</p>' : '';
-  const origin=sources>1 ? sources+' fontes · '+safe(item.category) : safe(item.store)+' · '+safe(item.category);
+  const origin='BubassauroVapes · '+safe(item.category);
   return '<article class="card">'+photo+'<p class="muted">'+origin+'</p><h3>'+safe(item.name)+'</h3><strong>'+(!validCatalogPrice(item.price) ? 'Preço a confirmar' : money.format(item.price))+'</strong>'+date+(note ? '<p class="muted">'+safe(note)+'</p>' : '')+(showDetails ? '<div class="card-actions"><button type="button" class="primary" data-details="'+item.id+'">Ver produto</button><button type="button" data-buy="'+item.id+'">Comprar</button>'+explanation+'</div>' : '')+catalogExtras(item)+'</article>';
 }
 function loadThumbnails(gallery) {
@@ -369,13 +369,12 @@ function renderCatalog() {
   const groups=new Map();
   for (const item of visible) {
     const key=item.groupKey ? 'group:'+item.groupKey : 'item:'+item.id;
-    if (!groups.has(key)) groups.set(key,{item,stores:new Set()});
-    groups.get(key).stores.add(item.store);
+    if (!groups.has(key)) groups.set(key,item);
   }
   const cards=[...groups.values()];
   byId('load-more').hidden = cards.length <= pageLimit;
   byId('status').textContent = cards.length ? cards.length+' '+(cards.length === 1 ? 'modelo encontrado' : 'modelos encontrados') : 'Nenhum modelo encontrado.';
-  byId('catalog').innerHTML=cards.slice(0,pageLimit).map(({item,stores})=>product(item,'',true,stores.size)).join('');
+  byId('catalog').innerHTML=cards.slice(0,pageLimit).map(item=>product(item)).join('');
   observeGalleries(byId('catalog'));
 }
 function resetCatalog() { pageLimit = pageSize; renderCatalog(); }
