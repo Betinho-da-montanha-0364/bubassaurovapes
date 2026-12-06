@@ -258,7 +258,6 @@
   function showProduct(id) {
     const item=productsById.get(Number(id));
     if (!hasCatalogPhoto(item)) { history.replaceState(null,'','#catalogo'); return; }
-    if (get('comparison').open) get('comparison').close();
     renderDetails(item);
     if (!details.open) details.showModal();
   }
