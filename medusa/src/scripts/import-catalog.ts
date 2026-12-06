@@ -23,7 +23,7 @@ type SourceProduct = SourceVariant & {
   source?: string
 }
 
-export default async function importDraftCatalog({ container }: ExecArgs) {
+export default async function importDraftCatalog({ container }: ExecArgs, limit = Infinity) {
   const logger = container.resolve('logger')
   const products = container.resolve(Modules.PRODUCT)
   let catalogText: string
@@ -77,11 +77,13 @@ export default async function importDraftCatalog({ container }: ExecArgs) {
     const batch = drafts.slice(i,i+chunkSize)
     const existing = await products.listProducts({handle:batch.map(item=>item.handle)}, {take:chunkSize,select:['handle']})
     const handles = new Set(existing.map(item=>item.handle))
-    const pending = batch.filter(item=>!handles.has(item.handle))
+    const pending = batch.filter(item=>!handles.has(item.handle)).slice(0,limit-imported)
     if (!pending.length) continue
     await createProductsWorkflow(container).run({input:{products:pending}})
     imported += pending.length
     logger.info('Rascunhos criados nesta execução: '+imported+' de até '+drafts.length+'.')
+    if (imported >= limit) return false
   }
   logger.info('Catálogo Medusa: '+imported+' rascunhos criados de '+drafts.length+' registros.')
+  return true
 }
