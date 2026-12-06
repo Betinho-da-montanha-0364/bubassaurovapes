@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'pages-site-*.zip'
+      - 'pages-overlay/**'
+      - '.github/workflows/pages.yml'
 permissions:
   contents: read
   pages: write
@@ -31,6 +33,8 @@ jobs:
           if [ -f pages-site-atualizacao.zip ]; then
             unzip -oq pages-site-atualizacao.zip -d site
           fi
+          cp pages-overlay/index.html site/index.html
+          cp pages-overlay/gestao.js site/gestao.js
           test -s site/index.html
           test -s site/catalogo.js
           touch site/.nojekyll
