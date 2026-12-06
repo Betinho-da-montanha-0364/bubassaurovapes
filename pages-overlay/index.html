@@ -198,7 +198,7 @@ function product(item, explanation = '', showDetails = true, sources = 1) {
   const date=item.priceChecked && validCatalogPrice(item.price) && item.note !== 'Preço editado'
     ? '<p class="muted checked-price">Verificado em '+safe(item.priceChecked.split('-').reverse().join('/'))+'</p>' : '';
   const origin=sources>1 ? sources+' fontes · '+safe(item.category) : safe(item.store)+' · '+safe(item.category);
-  return '<article class="card">'+photo+'<p class="muted">'+origin+'</p><h3>'+safe(item.name)+'</h3><strong>'+(!validCatalogPrice(item.price) ? 'Preço a confirmar' : money.format(item.price))+'</strong>'+date+(note ? '<p class="muted">'+safe(note)+'</p>' : '')+(showDetails ? '<div class="card-actions"><button type="button" class="primary" data-details="'+item.id+'">Comprar</button>'+explanation+'</div>' : '')+catalogExtras(item)+'</article>';
+  return '<article class="card">'+photo+'<p class="muted">'+origin+'</p><h3>'+safe(item.name)+'</h3><strong>'+(!validCatalogPrice(item.price) ? 'Preço a confirmar' : money.format(item.price))+'</strong>'+date+(note ? '<p class="muted">'+safe(note)+'</p>' : '')+(showDetails ? '<div class="card-actions"><button type="button" class="primary" data-details="'+item.id+'">Ver produto</button><button type="button" data-buy="'+item.id+'">Comprar</button>'+explanation+'</div>' : '')+catalogExtras(item)+'</article>';
 }
 function loadThumbnails(gallery) {
   for (const thumbnail of gallery.querySelectorAll('img[data-photo-src]')) {
