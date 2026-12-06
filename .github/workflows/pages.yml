@@ -1,0 +1,39 @@
+name: Publicar demonstração no GitHub Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'pages-site-*.zip'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar o site estático
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir site
+          for part in pages-site-01.zip pages-site-02.zip pages-site-03.zip; do
+            unzip -q "$part" -d site
+          done
+          test -s site/index.html
+          test -s site/catalogo.js
+          touch site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publicar no GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@v4
