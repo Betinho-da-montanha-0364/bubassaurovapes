@@ -45,24 +45,35 @@ h1{letter-spacing:-.055em}
 <link rel="stylesheet" href="loja.css">
 </head>
 <body>
-<header><a class="brand" href="#" aria-label="Bubassaurovapes, início"><img src="bubassauro-cabeca.webp" alt="" width="64" height="64" fetchpriority="high"><span class="brand-name">BUBASSAURO<span>VAPES</span></span></a><nav aria-label="Navegação principal"><a href="#catalogo">Catálogo</a><a href="#guia">Guia de escolha</a><a href="#ajuda">Ajuda</a><button type="button" id="open-demo-history">Meus pedidos de teste</button><button type="button" id="open-bag">Carrinho de teste <span id="bag-count">0</span></button></nav></header>
+<header><a class="brand" href="#" aria-label="Bubassaurovapes, início"><img src="bubassauro-cabeca.webp" alt="" width="64" height="64" fetchpriority="high"><span class="brand-name">BUBASSAURO<span>VAPES</span></span></a><nav aria-label="Navegação principal"><a href="#catalogo">Catálogo</a><a href="#guia">Guia de escolha</a><a href="#ajuda">Central de ajuda</a><button type="button" id="open-profile">Meu perfil de teste</button><button type="button" id="open-demo-history">Meus pedidos de teste</button><button type="button" id="open-bag">Carrinho de teste <span id="bag-count">0</span></button></nav></header>
 <main>
 <section class="hero" aria-labelledby="titulo"><div class="intro"><div class="hero-flags"><img src="bandeira-brasil.png" width="160" height="112" alt="Bandeira do Brasil"><img src="bandeira-paraguai.png" width="160" height="88" alt="Bandeira do Paraguai"></div><h1 id="titulo">Estoques constantes <em>direto do Paraguai</em></h1><p>Explore fotos e preços por modelo ou responda a três perguntas para comparar opções.</p><div class="actions"><a class="button primary" href="#catalogo">Ver catálogo</a><a class="button" href="#guia">Me ajude a escolher</a></div></div><div class="art"><img src="bubassauro.webp" width="800" height="800" alt="Bubassauro, dinossauro azul neon com óculos pixelados e um vape"></div></section>
-<dialog id="demo-history" aria-labelledby="demo-history-title"><h2 id="demo-history-title">Meus pedidos de teste</h2><p class="muted">Histórico salvo neste navegador.</p><ol id="demo-order-list"></ol><form method="dialog"><button>Fechar</button></form></dialog><section id="catalogo"><div class="section-heading"><div><h2>Catálogo</h2><p class="muted">Fotos e preços de referência dos fornecedores. Formas de pagamento e preços iniciais aparecem em cada ficha.</p></div></div><div class="actions" id="catalog-shortcuts" aria-label="Atalhos do catálogo"></div><div class="toolbar"><input id="search" type="search" placeholder="Buscar modelo" aria-label="Buscar modelo"><select id="category" aria-label="Filtrar categoria"><option value="">Todas as categorias</option></select><select id="store" aria-label="Filtrar por loja"><option value="">Todas as lojas</option></select><select id="sort-order" aria-label="Ordenar produtos"><option value="">Com foto primeiro</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome A a Z</option></select><button id="compare" disabled>Comparar (0/2)</button></div><div class="extra-filters"><label><input type="checkbox" id="favorites-only"> Somente favoritos</label>
+<dialog id="demo-history" aria-labelledby="demo-history-title"><h2 id="demo-history-title">Meus pedidos de teste</h2><p class="muted">Histórico salvo neste navegador.</p><ol id="demo-order-list"></ol><form method="dialog"><button>Fechar</button></form></dialog><section id="catalogo"><div class="section-heading"><div><h2 id="catalog-title">Catálogo</h2><p class="muted">Fotos e preços de referência dos fornecedores. Formas de pagamento e preços iniciais aparecem em cada ficha.</p></div></div><div class="actions" id="catalog-shortcuts" aria-label="Atalhos do catálogo"></div><div class="toolbar"><input id="search" type="search" placeholder="Buscar modelo" aria-label="Buscar modelo"><select id="category" aria-label="Filtrar categoria"><option value="">Todas as categorias</option></select><select id="store" aria-label="Filtrar por loja"><option value="">Todas as lojas</option></select><select id="sort-order" aria-label="Ordenar produtos"><option value="">Com foto primeiro</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome A a Z</option></select><button id="compare" disabled>Comparar (0/2)</button></div><div class="extra-filters"><label><input type="checkbox" id="favorites-only"> Somente favoritos</label>
   <label>Marca<select id="brand-filter"><option value="">Todas as marcas</option></select></label>
   <label><input id="stock-filter" type="checkbox"> Somente em estoque</label>
   <button type="button" id="reset-filters">Limpar filtros</button>
 </div><div class="category-shortcuts" id="category-shortcuts" aria-label="Atalhos por categoria"></div>
-<p id="status" class="muted" role="status"></p><div class="grid" id="catalog"></div><div class="actions"><button id="load-more" hidden>Ver mais produtos</button></div></section>
+<div class="actions"><button type="button" id="share-selection">Compartilhar seleção</button><label class="field" id="share-field" hidden>Link da seleção<input id="share-url" type="url" readonly></label><span id="share-status" role="status"></span></div><p id="status" class="muted" role="status"></p><div class="grid" id="catalog"></div><div class="actions"><button id="load-more" hidden>Ver mais produtos</button></div></section>
 <section id="guia"><h2>Guia de escolha</h2><div class="guide-layout"><div class="panel" id="quiz"></div><img id="guide-mascot" class="guide-mascot" src="bubassauro-guia.webp" alt="Bubassauro aponta para as perguntas do guia" width="340" height="340" loading="lazy"></div></section>
+<section id="guias">
+  <h2>Guias de uso</h2>
+  <div class="grid">
+    <article class="card"><h3>Encontre um modelo</h3><p>Busque pelo nome ou abra uma marca no catálogo. Use categoria e faixa de puffs para reduzir os resultados. Em Compartilhar seleção, copie um link com os filtros escolhidos.</p><a href="#catalogo">Abrir catálogo</a></article>
+    <article class="card"><h3>Compare duas fichas</h3><p>Marque Comparar em dois cartões e abra Comparar (2/2). Ative Mostrar só diferenças para ver quais especificações, preços de referência e variantes mudam entre os modelos.</p><a href="#catalogo">Comparar no catálogo</a></article>
+    <article class="card"><h3>Guarde sua seleção</h3><p>Use Salvar nos favoritos em uma ficha e ative Somente favoritos no catálogo. Seus favoritos ficam disponíveis quando você volta neste navegador.</p><a href="#catalogo">Ver catálogo</a></article>
+  </div>
+</section>
 <section id="ajuda">
-  <div class="section-heading"><div><h2>Ajuda rápida</h2></div></div>
-  <details><summary>Como comparar dois produtos?</summary><p>Marque Comparar em dois cartões e abra Comparar (2/2). A tabela mostra os dados disponíveis lado a lado.</p></details>
-  <details><summary>Por que alguns preços ou fotos estão pendentes?</summary><p>O catálogo mostra o que foi confirmado nas páginas de origem. Uma foto indisponível, um preço a confirmar ou um estoque sem informação indicam uma lacuna da fonte.</p></details>
-  <details><summary>Onde encontro minhas alterações?</summary><p>Abra Editar catálogo no rodapé. O painel permite revisar pendências, aplicar preços em lote e baixar a cópia editada.</p></details>
+  <h2>Central de ajuda</h2>
+  <details><summary>Por que alguns preços, fotos ou estoques estão pendentes?</summary><p>As fichas usam dados de referência das fontes. Um preço a confirmar, uma galeria incompleta ou um estoque sem informação sinalizam dados que ainda precisam ser conferidos.</p></details>
+  <details><summary>Como funciona um pedido de teste?</summary><p>Adicione um item ao carrinho, selecione as opções de entrega e pagamento de teste e clique em Simular pedido. O resultado fica disponível em Meus pedidos de teste.</p></details>
+  <details><summary>Onde edito os dados do catálogo?</summary><p>Abra Editar catálogo no rodapé para revisar pendências, aplicar preços em lote e baixar sua cópia editada.</p></details>
+  <details id="privacidade"><summary>Privacidade e dados locais</summary><p>Perfil de teste, favoritos, notas e pedidos simulados são guardados neste navegador. Limpar os dados do site no navegador remove esses registros. Links de seleção incluem somente os filtros do catálogo.</p></details>
+  <details id="sobre"><summary>Sobre a demonstração</summary><p>O carrinho ilustra um fluxo de pedido. Pagamento, entrega, garantia e suporte de pedidos fazem parte da simulação.</p></details>
 </section>
 </main>
-<footer><span>BUBASSAUROVAPES · Protótipo local</span><button type="button" id="open-admin">Editar catálogo</button></footer>
+<footer><span>BUBASSAUROVAPES</span><nav aria-label="Sobre o site"><a href="#guias">Guias de uso</a><a href="#ajuda">Central de ajuda</a><a href="#privacidade">Privacidade</a><a href="#sobre">Sobre</a></nav><button type="button" id="open-admin">Editar catálogo</button></footer>
+<dialog id="demo-profile" aria-labelledby="profile-title"><h2 id="profile-title">Meu perfil de teste</h2><p class="muted">Use um apelido para identificar este perfil no navegador.</p><form id="demo-profile-form"><label class="field">Apelido<input id="demo-nickname" maxlength="40" autocomplete="off"></label><div class="actions"><button type="submit" class="primary">Salvar perfil</button><button type="submit" formmethod="dialog">Fechar</button></div><p id="profile-status" role="status"></p></form></dialog>
 <dialog id="comparison" aria-labelledby="compare-title"><div class="compare-heading"><div><h2 id="compare-title">Comparar modelos</h2><p class="muted">Veja lado a lado o preço e a disponibilidade na origem.</p></div><img class="compare-mascot" src="bubassauro-compara.webp" alt="Bubassauro analisa duas fichas de produtos" width="340" height="340" loading="lazy"></div><label class="comparison-toggle"><input id="diff-only" type="checkbox"> Mostrar só diferenças</label><div id="comparison-content"></div><form method="dialog" class="actions"><button>Fechar</button></form></dialog>
 
 <dialog id="details" aria-labelledby="details-title">
@@ -329,13 +340,7 @@ for (const [id,key] of [['category','category'],['store','store']]) {
   for (const value of [...new Set(items.map(item => item[key]))].sort()) byId(id).add(new Option(value,value));
 }
 const categoryShortcuts=byId('category-shortcuts');
-categoryShortcuts.innerHTML=Array.from(byId('category').options ?? []).filter(option=>option.value && option.value !== 'Outros').map(option=>'<button type="button" data-category="'+safe(option.value)+'">'+safe(option.text)+'</button>').join('');
-categoryShortcuts.addEventListener('click',event=>{
-  const button=event.target.closest('[data-category]');
-  if (!button) return;
-  byId('category').value=button.dataset.category;
-  resetCatalog();
-});
+categoryShortcuts.innerHTML=Array.from(byId('category').options ?? []).filter(option=>option.value && option.value !== 'Outros').map(option=>'<a class="button" href="?categoria='+encodeURIComponent(option.value)+'#catalogo">'+safe(option.text)+'</a>').join('');
 const pageSize = 24;
 let pageLimit = pageSize;
 function matchesCapacity(item) {
@@ -345,8 +350,8 @@ function matchesCapacity(item) {
   const match = text.match(/([0-9][0-9.,]*)\s*(k)?\s*puffs?\b/i);
   if (!match) return false;
   const amount = match[2] ? Number(match[1].replace(',','.'))*1000 : Number(match[1].replace(/[.,]/g,''));
-  const [min,max] = capacityBands[Number(selectedBand)];
-  return amount >= min && amount <= max;
+  const band = capacityBands[Number(selectedBand)];
+  return !band || amount >= band[0] && amount <= band[1];
 }
 function renderCatalog() {
   for (const id of selected) {
@@ -363,6 +368,7 @@ function renderCatalog() {
   brandSelect.innerHTML='<option value="">Todas as marcas</option>'+brands.map(brand=>'<option value="'+safe(brand)+'">'+safe(brand)+'</option>').join('');
   brandSelect.value=brands.includes(oldBrand) ? oldBrand : '';
   const brand=brandSelect.value;
+  byId('catalog-title').textContent = ['Catálogo', category, brand].filter(Boolean).join(' · ');
   const inStock=byId('stock-filter').checked;
   const visible = scope.filter(item => (!brand || item.brand === brand) && (!inStock || item.stock === true) && (!byId('favorites-only').checked || favoriteIds.has(item.id)) && matchesCapacity(item) && matchesQuery(item,query))
     .sort((a,b) => {
@@ -450,16 +456,60 @@ const capacityBands = [[1,10000], [10001,20000], [20001,30000], [30001,50000], [
 shortcuts.innerHTML = '<label class="field">Capacidade<select id="capacity-filter"><option value="">Todas as faixas</option>'
   +capacityBands.map(([min,max],index)=>'<option value="'+index+'">'+(index === 0 ? 'Até 10.000' : index === 4 ? 'Acima de 50.000' : min.toLocaleString('pt-BR')+' a '+max.toLocaleString('pt-BR'))+' puffs</option>').join('')+'</select></label>';
 const featuredBrands = ['Ignite','Elf Bar','Lost Mary','Vaporesso'].filter(brand => items.some(item => item.brand === brand));
-shortcuts.innerHTML += featuredBrands.map(brand => '<button type="button" data-brand="'+safe(brand)+'">'+safe(brand)+'</button>').join('');
-shortcuts.addEventListener('click', event => {
-  const button = event.target.closest('[data-brand]');
-  if (!button) return;
-  byId('reset-filters').click();
-  byId('brand-filter').value = button.dataset.brand;
-  resetCatalog();
-});
+shortcuts.innerHTML += featuredBrands.map(brand => '<a class="button" href="?marca='+encodeURIComponent(brand)+'#catalogo">'+safe(brand)+'</a>').join('');
 byId('capacity-filter').addEventListener('change', resetCatalog);
 byId('favorites-only').addEventListener('change', resetCatalog);
+const selectionFields = {busca:'search', categoria:'category', marca:'brand-filter', fonte:'store', faixa:'capacity-filter', ordem:'sort-order'};
+function selectionLink() {
+  const base = location.protocol === 'file:' ? 'https://betinho-da-montanha-0364.github.io/bubassaurovapes/' : location.href;
+  const link = new URL(base);
+  link.search = '';
+  for (const [key,id] of Object.entries(selectionFields)) {
+    const value = byId(id).value;
+    if (value) link.searchParams.set(key,value);
+  }
+  if (byId('stock-filter').checked) link.searchParams.set('estoque','1');
+  link.hash = 'catalogo';
+  return link.href;
+}
+if (globalThis.location?.search) {
+  const filters = new URLSearchParams(location.search);
+  for (const key of ['busca','categoria','fonte','faixa','ordem']) {
+    byId(selectionFields[key]).value = filters.get(key) || '';
+  }
+  byId('stock-filter').checked = filters.get('estoque') === '1';
+  resetCatalog();
+  byId('brand-filter').value = filters.get('marca') || '';
+  resetCatalog();
+}
+byId('share-selection').addEventListener('click', async () => {
+  const input = byId('share-url');
+  input.value = selectionLink();
+  byId('share-field').hidden = false;
+  input.select();
+  try {
+    await navigator.clipboard.writeText(input.value);
+    byId('share-status').textContent = 'Link copiado.';
+  } catch {
+    byId('share-status').textContent = 'Selecione o endereço para copiar.';
+  }
+});
+for (const id of ['privacidade','sobre']) {
+  document.querySelectorAll?.('a[href="#'+id+'"]')?.forEach(link=>link.addEventListener('click',()=>{byId(id).open=true;}));
+}
+byId('open-profile').addEventListener('click', () => {
+  byId('demo-nickname').value = readDemoData('bubassauro-perfil-teste','');
+  byId('profile-status').textContent = '';
+  byId('demo-profile').showModal();
+});
+byId('demo-profile-form').addEventListener('submit', event => {
+  if (event.submitter?.formMethod === 'dialog') return;
+  event.preventDefault();
+  const name = byId('demo-nickname').value.trim();
+  byId('profile-status').textContent = saveDemoData('bubassauro-perfil-teste',name)
+    ? (name ? 'Perfil salvo neste navegador.' : 'Apelido removido.')
+    : 'O navegador não conseguiu salvar o perfil.';
+});
 </script>
 <script src="gestao.js"></script>
 </body>
