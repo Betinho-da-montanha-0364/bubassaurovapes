@@ -9,7 +9,7 @@
     "dev": "medusa develop",
     "build": "medusa build",
     "start": "medusa start",
-    "migrate": "medusa db:migrate"
+    "migrate": "node migrate.mjs"
   },
   "dependencies": {
     "@medusajs/admin-sdk": "2.18.0",
