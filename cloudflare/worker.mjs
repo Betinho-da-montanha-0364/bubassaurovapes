@@ -1,11 +1,13 @@
 import prices from './catalog-prices.mjs';
+import {createSandboxPix,sandboxPixStatus} from './woovi-sandbox.mjs';
 
 const regions = new Set(['Centro-Oeste','Sudeste','Sul']);
 const methods = new Set(['Pix','Cartão de débito']);
 const shipping = 1599;
 const json = (data, status = 200) => Response.json(data, {status, headers:{'Cache-Control':'no-store'}});
 
-async function createOrder(request, db) {
+async function createOrder(request, env) {
+  const db = env.DB;
   const url = new URL(request.url);
   if (request.headers.get('Origin') !== url.origin) return json({error:'Origem inválida.'}, 403);
   if (!request.headers.get('Content-Type')?.startsWith('application/json')) return json({error:'Envie JSON.'}, 415);
@@ -44,7 +46,7 @@ async function createOrder(request, db) {
   const fingerprint = JSON.stringify([body.payment,body.region,body.expectedTotal,normalized]);
   const lookup = db.prepare('SELECT id, created_at, total_cents, request_json FROM demo_orders WHERE id = ?').bind(body.id);
   const previous = await lookup.first();
-  if (previous) return orderResponse(previous, fingerprint);
+  if (previous) return orderResponse(previous, fingerprint, body.payment, env);
   const items = [];
   let total = shipping;
   for (const [id,quantity] of normalized) {
@@ -58,22 +60,30 @@ async function createOrder(request, db) {
     (id,payment,region,shipping_cents,total_cents,items_json,request_json)
     VALUES (?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING`)
     .bind(body.id,body.payment,body.region,shipping,total,JSON.stringify(items),fingerprint).run();
-  return orderResponse(await lookup.first(), fingerprint);
+  return orderResponse(await lookup.first(), fingerprint, body.payment, env);
 }
 
-function orderResponse(order, fingerprint) {
+async function orderResponse(order, fingerprint, payment, env) {
   if (order.request_json !== fingerprint) return json({error:'O código do pedido já está em uso.'}, 409);
-  return json({id:order.id,createdAt:order.created_at,totalCents:order.total_cents,status:'simulado'});
+  const data = {id:order.id,createdAt:order.created_at,totalCents:order.total_cents,status:'simulado'};
+  if (payment === 'Pix' && env.WOOVI_SANDBOX_APP_ID) data.pix = await createSandboxPix(env,order);
+  return json(data);
+
 }
 
 export default {
   async fetch(request, env) {
     const pathname = new URL(request.url).pathname;
     if (!pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
-    if (pathname !== '/api/demo-orders') return json({error:'Rota inexistente.'}, 404);
-    if (request.method !== 'POST') return json({error:'Método não permitido.'}, 405);
     try {
-      return await createOrder(request, env.DB);
+      const pixPath = pathname.match(/^\/api\/demo-orders\/([0-9a-f-]{36})\/pix$/);
+      if (pixPath && request.method === 'GET' && env.WOOVI_SANDBOX_APP_ID) {
+        const status = await sandboxPixStatus(env,pixPath[1]);
+        return status ? json(status) : json({error:'Cobrança de teste não encontrada.'},404);
+      }
+      if (pathname !== '/api/demo-orders') return json({error:'Rota inexistente.'}, 404);
+      if (request.method !== 'POST') return json({error:'Método não permitido.'}, 405);
+      return await createOrder(request, env);
     } catch (error) {
       console.error('Falha no registro simulado',error);
       return json({error:'O registro está temporariamente indisponível.'}, 503);
