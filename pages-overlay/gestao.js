@@ -289,11 +289,19 @@
     }
   });
   document.addEventListener('click',event=>{
-    const target=event.target.closest('[data-details],[data-add-cart],[data-cart-id]');
+    const target=event.target.closest('[data-details],[data-buy],[data-add-cart],[data-cart-id]');
     if (!target) return;
-    if (target.dataset.details) {
-      history.replaceState(null,'','#produto-'+target.dataset.details);
-      showProduct(target.dataset.details);
+    if (target.dataset.details || target.dataset.buy) {
+      const id = target.dataset.details || target.dataset.buy;
+      const item = productsById.get(Number(id));
+      if (target.dataset.buy && item && !item.variants?.length && item.stock === true && validCatalogPrice(item.price) && updateCart(id,1)) {
+        get('open-bag').click();
+        setStatus('bag-status','Produto adicionado ao carrinho.');
+        return;
+      }
+      history.replaceState(null,'','#produto-'+id);
+      showProduct(id);
+      if (target.dataset.buy) get('detail-variant')?.focus();
     } else if (target.dataset.addCart) {
       if (updateCart(target.dataset.addCart,1)) setStatus('details-status','Produto adicionado ao carrinho de teste.');
     } else {
