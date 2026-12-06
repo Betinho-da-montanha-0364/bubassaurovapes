@@ -129,6 +129,9 @@
     });
   }
 
+  const ordersApi = document.querySelector?.('meta[name="orders-api"]')?.content;
+  let submittingOrder = false;
+  let pendingOrder;
   function renderCart() {
     const lines=getCartLines();
     setStatus('bag-count',String(lines.reduce((sum,line) => sum + line.quantity,0)));
@@ -138,7 +141,7 @@
     get('bag-items').innerHTML=lines.length ? lines.map(({id,item,quantity}) =>
       '<li><div><strong>'+safe(item.name)+'</strong><br><span class="muted">'+safe(formatPrice(item.price))+' por unidade</span></div><div class="quantity"><button type="button" data-cart-id="'+safe(id)+'" data-cart-delta="-1" aria-label="Diminuir quantidade">−</button><span>'+quantity+'</span><button type="button" data-cart-id="'+safe(id)+'" data-cart-delta="1" aria-label="Aumentar quantidade">+</button><button type="button" data-cart-id="'+safe(id)+'" data-cart-delta="0">Remover</button></div></li>'
     ).join('') : '<li>O carrinho de teste está vazio.</li>';
-    get('simulate-order').disabled=!lines.length || lines.some(({item}) => item.stock !== true || !validCatalogPrice(item.price));
+    get('simulate-order').disabled=submittingOrder || !lines.length || lines.some(({item}) => item.stock !== true || !validCatalogPrice(item.price));
     return lines;
   }
 
@@ -238,7 +241,7 @@
     bag.showModal();
   });
   get('demo-delivery').addEventListener('change',renderCart);
-  get('simulate-order').addEventListener('click',() => {
+  get('simulate-order').addEventListener('click',async () => {
     const lines=renderCart();
     if (!lines.length || get('simulate-order').disabled) return;
     const order = {
@@ -247,12 +250,45 @@
       total: get('bag-total').textContent,
       products: lines.map(({item,quantity}) => quantity+' × '+item.name)
     };
-    const saved = saveDemoData('bubassauro-pedidos-teste', [order,...readDemoData('bubassauro-pedidos-teste',[])].slice(0,50));
+    if (ordersApi) {
+      const delivery = get('demo-delivery');
+      const request = {
+        payment:order.payment,
+        region:delivery.selectedOptions[0].textContent.split(' · ')[0],
+        items:lines.map(({id,quantity})=>({id,quantity})),
+        expectedTotal:lines.reduce((sum,{item,quantity})=>sum + Math.round(item.price*100)*quantity,Number(delivery.value))
+      };
+      const signature = JSON.stringify(request);
+      if (pendingOrder?.signature !== signature) pendingOrder = {signature,id:crypto.randomUUID()};
+      submittingOrder = true;
+      get('simulate-order').disabled = true;
+      setStatus('bag-status','Registrando pedido simulado…');
+      try {
+        const response = await fetch(ordersApi,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...request,id:pendingOrder.id})});
+        const result = await response.json();
+        if (!response.ok) {
+          setStatus('bag-status',result.error || 'Não foi possível registrar. Tente novamente.');
+          return;
+        }
+        order.id = result.id;
+        order.date = new Date(result.createdAt).toLocaleString('pt-BR');
+        order.total = money.format(result.totalCents/100);
+        setStatus('bag-status','Pedido simulado '+result.id+' registrado. Total '+order.total+'.');
+      } catch {
+        setStatus('bag-status','Não foi possível confirmar o registro. Tente novamente.');
+        return;
+      } finally {
+        submittingOrder = false;
+        renderCart();
+      }
+    }
+    const saved = saveDemoData('bubassauro-pedidos-teste', [order,...readDemoData('bubassauro-pedidos-teste',[]).filter(entry=>!order.id || entry.id!==order.id)].slice(0,50));
+    if (ordersApi) return;
     setStatus('bag-status','Simulação concluída. Total '+order.total+(saved ? '. Pedido registrado neste navegador.' : '. O navegador não salvou o histórico.'));
   });
   get('open-demo-history').addEventListener('click', () => {
     const orders = readDemoData('bubassauro-pedidos-teste', []);
-    get('demo-order-list').innerHTML = orders.length ? orders.map(order => '<li><strong>'+safe(order.total)+'</strong> · '+safe(order.date)+'<br>'+safe(order.payment)+'<br>'+safe(order.products.join(' · '))+'</li>').join('') : '<li>Nenhum pedido simulado neste navegador.</li>';
+    get('demo-order-list').innerHTML = orders.length ? orders.map(order => '<li><strong>'+safe(order.total)+'</strong> · '+safe(order.date)+'<br>'+safe(order.payment)+'<br>'+(order.id ? 'Pedido '+safe(order.id)+'<br>' : '')+safe(order.products.join(' · '))+'</li>').join('') : '<li>Nenhum pedido simulado neste navegador.</li>';
     get('demo-history').showModal();
   });
   function showProduct(id) {
