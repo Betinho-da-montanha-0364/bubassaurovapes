@@ -102,12 +102,12 @@ h1{letter-spacing:-.055em}
   <label><input id="stock-filter" type="checkbox"> Somente em estoque</label>
   <button type="button" id="reset-filters">Limpar filtros</button>
 </div><div class="category-shortcuts" id="category-shortcuts" aria-label="Atalhos por categoria"></div>
-<div class="actions"><button type="button" id="share-selection">Compartilhar seleção</button><label class="field" id="share-field" hidden>Link da seleção<input id="share-url" type="url" readonly></label><span id="share-status" role="status"></span></div><p id="status" class="muted" role="status"></p><div class="grid" id="catalog"></div><div class="actions"><button id="load-more" hidden>Ver mais produtos</button></div></section>
+<p id="status" class="muted" role="status"></p><div class="grid" id="catalog"></div><div class="actions"><button id="load-more" hidden>Ver mais produtos</button></div></section>
 <section id="guia"><h2>Guia de escolha</h2><div class="guide-layout"><div class="panel" id="quiz"></div><img id="guide-mascot" class="guide-mascot" src="bubassauro-guia.webp" alt="Bubassauro aponta para as perguntas do guia" width="340" height="340" loading="lazy"></div></section>
 <section id="guias">
   <h2>Guias de uso</h2>
   <div class="grid">
-    <article class="card"><h3>Encontre um modelo</h3><p>Busque pelo nome ou abra uma marca no catálogo. Use categoria e faixa de puffs para reduzir os resultados. Em Compartilhar seleção, copie um link com os filtros escolhidos.</p><a href="#catalogo">Abrir catálogo</a></article>
+    <article class="card"><h3>Encontre um modelo</h3><p>Busque pelo nome ou abra uma marca no catálogo. Use categoria e faixa de puffs para reduzir os resultados.</p><a href="#catalogo">Abrir catálogo</a></article>
     <article class="card"><h3>Guarde sua seleção</h3><p>Use Salvar nos favoritos em uma ficha e ative Somente favoritos no catálogo. Seus favoritos ficam disponíveis quando você volta neste navegador.</p><a href="#catalogo">Ver catálogo</a></article>
   </div>
 </section>
@@ -451,21 +451,9 @@ shortcuts.innerHTML += featuredBrands.map(brand => '<a class="button" href="?mar
 byId('capacity-filter').addEventListener('change', resetCatalog);
 byId('favorites-only').addEventListener('change', resetCatalog);
 const selectionFields = {busca:'search', categoria:'category', marca:'brand-filter', faixa:'capacity-filter', ordem:'sort-order'};
-function selectionLink() {
-  const base = location.protocol === 'file:' ? 'https://betinho-da-montanha-0364.github.io/bubassaurovapes/' : location.href;
-  const link = new URL(base);
-  link.search = '';
-  for (const [key,id] of Object.entries(selectionFields)) {
-    const value = byId(id).value;
-    if (value) link.searchParams.set(key,value);
-  }
-  if (byId('stock-filter').checked) link.searchParams.set('estoque','1');
-  link.hash = 'catalogo';
-  return link.href;
-}
 if (globalThis.location?.search) {
   const filters = new URLSearchParams(location.search);
-  for (const key of ['busca','categoria','fonte','faixa','ordem']) {
+  for (const key of ['busca','categoria','faixa','ordem']) {
     byId(selectionFields[key]).value = filters.get(key) || '';
   }
   byId('stock-filter').checked = filters.get('estoque') === '1';
@@ -473,18 +461,6 @@ if (globalThis.location?.search) {
   byId('brand-filter').value = filters.get('marca') || '';
   resetCatalog();
 }
-byId('share-selection').addEventListener('click', async () => {
-  const input = byId('share-url');
-  input.value = selectionLink();
-  byId('share-field').hidden = false;
-  input.select();
-  try {
-    await navigator.clipboard.writeText(input.value);
-    byId('share-status').textContent = 'Link copiado.';
-  } catch {
-    byId('share-status').textContent = 'Selecione o endereço para copiar.';
-  }
-});
 for (const id of ['privacidade','sobre']) {
   document.querySelectorAll?.('a[href="#'+id+'"]')?.forEach(link=>link.addEventListener('click',()=>{byId(id).open=true;}));
 }
