@@ -106,7 +106,7 @@
     const options=item.variants?.length ? '<label class="field">Variante<select id="detail-variant" data-model="'+item.id+'"><option value="">Escolha uma variante</option>'+item.variants.map(v=>'<option value="'+v.id+'"'+(v===variant ? ' selected' : '')+'>'+safe(v.name)+' · '+safe(formatPrice(v.price))+(v.stock === false ? ' · indisponível' : '')+'</option>').join('')+'</select></label>' : '';
     get('details-options').innerHTML=options+(specs ? '<h3>Especificações verificadas</h3><dl>'+specs+'</dl>' : '')+
       (equivalents.length ? '<h3>Outras fontes do mesmo modelo</h3><ul>'+equivalents.map(other=>'<li><button data-details="'+other.id+'">'+safe(other.store)+' · '+safe(formatPrice(other.price))+'</button></li>').join('')+'</ul>' : '')+
-      '<p class="muted">Bubassauro Vapes · '+(item.priceChecked ? safe(item.priceChecked.split('-').reverse().join('/')) : 'Data a confirmar')+'</p><div class="actions">'+(photos.length ? '<button type="button" id="enlarge-photo">Ampliar foto atual</button>' : '')+'<button type="button" id="copy-detail">Copiar link da ficha</button></div>';
+      '<p class="muted">Bubassauro Vapes · '+(item.brand === 'Ignite' ? 'Conferido no estoque · 07/12/2026' : (item.priceChecked ? safe(item.priceChecked.split('-').reverse().join('/')) : 'Data a confirmar'))+'</p><div class="actions">'+(photos.length ? '<button type="button" id="enlarge-photo">Ampliar foto atual</button>' : '')+'<button type="button" id="copy-detail">Copiar link da ficha</button></div>';
     if (variant?.photo && photos.includes(variant.photo)) {
       card.querySelector('[data-photo-select="'+photos.indexOf(variant.photo)+'"]')?.click();
     }
