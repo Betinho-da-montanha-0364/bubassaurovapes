@@ -97,7 +97,7 @@ h1{letter-spacing:-.055em}
 <header class="site-header"><a class="brand" href="#" aria-label="Bubassaurovapes, início"><img src="bubassauro-cabeca.webp" alt="" width="64" height="64" fetchpriority="high"><span class="brand-name">BUBASSAURO<span>VAPES</span></span></a><nav aria-label="Navegação principal"><a href="#catalogo">Catálogo</a><a href="#guia">Guia de escolha</a><a href="#ajuda">Central de ajuda</a><button type="button" id="open-profile">Meu perfil</button><button type="button" id="open-demo-history">Meus pedidos</button><button type="button" id="open-bag">Carrinho <span id="bag-count">0</span></button></nav></header>
 <main>
 <section class="hero hero-redesign" aria-labelledby="titulo"><div class="intro"><div class="hero-flags"><img src="bandeira-brasil.png" width="160" height="112" alt="Bandeira do Brasil"><img src="bandeira-paraguai.png" width="160" height="88" alt="Bandeira do Paraguai"></div><h1 id="titulo">Estoques constantes <em>direto do Paraguai</em></h1><p>Explore fotos e preços por modelo ou responda a três perguntas para encontrar opções.</p><div class="actions"><a class="button primary" href="#catalogo">Ver catálogo</a><a class="button" href="#guia">Me ajude a escolher</a></div></div><div class="art"><img src="bubassauro.webp" width="800" height="800" alt="Bubassauro, dinossauro azul neon com óculos pixelados e um vape"></div></section>
-<dialog id="demo-history" aria-labelledby="demo-history-title"><h2 id="demo-history-title">Meus pedidos</h2><p class="muted">Histórico salvo neste navegador.</p><ol id="demo-order-list"></ol><form method="dialog"><button>Fechar</button></form></dialog><section id="catalogo"><div class="section-heading"><div><h2 id="catalog-title">Catálogo</h2><p class="muted">Fotos e preços de referência dos fornecedores. Formas de pagamento e preços iniciais aparecem em cada ficha.</p></div></div><div class="actions" id="catalog-shortcuts" aria-label="Atalhos do catálogo"></div><div class="toolbar"><input id="search" type="search" placeholder="Buscar modelo" aria-label="Buscar modelo"><select id="category" aria-label="Filtrar categoria"><option value="">Todas as categorias</option></select><select id="store" aria-label="Filtrar por loja"><option value="">Todas as lojas</option></select><select id="sort-order" aria-label="Ordenar produtos"><option value="">Ignite primeiro</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome A a Z</option></select></div><div class="extra-filters"><label><input type="checkbox" id="favorites-only"> Somente favoritos</label>
+<dialog id="demo-history" aria-labelledby="demo-history-title"><h2 id="demo-history-title">Meus pedidos</h2><p class="muted">Histórico salvo neste navegador.</p><ol id="demo-order-list"></ol><form method="dialog"><button>Fechar</button></form></dialog><section id="catalogo"><div class="section-heading"><div><h2 id="catalog-title">Catálogo</h2><p class="muted">Fotos e preços de referência dos fornecedores. Formas de pagamento e preços iniciais aparecem em cada ficha.</p></div></div><div class="actions" id="catalog-shortcuts" aria-label="Atalhos do catálogo"></div><div class="toolbar"><input id="search" type="search" placeholder="Buscar modelo" aria-label="Buscar modelo"><select id="category" aria-label="Filtrar categoria"><option value="">Todas as categorias</option></select><select id="sort-order" aria-label="Ordenar produtos"><option value="">Ignite primeiro</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome A a Z</option></select></div><div class="extra-filters"><label><input type="checkbox" id="favorites-only"> Somente favoritos</label>
   <label>Marca<select id="brand-filter"><option value="">Todas as marcas</option></select></label>
   <label><input id="stock-filter" type="checkbox"> Somente em estoque</label>
   <button type="button" id="reset-filters">Limpar filtros</button>
@@ -375,8 +375,8 @@ function matchesQuery(item,query) {
     return words.some(candidate=>candidate.startsWith(word) || word.length>=4 && !/\d/.test(word) && oneEdit(candidate,word));
   });
 }
-for (const [id,key] of [['category','category'],['store','store']]) {
-  for (const value of [...new Set(items.map(item => item[key]))].sort()) byId(id).add(new Option(value,value));
+for (const value of [...new Set(items.map(item => item.category))].sort()) {
+  byId('category').add(new Option(value,value));
 }
 const categoryShortcuts=byId('category-shortcuts');
 categoryShortcuts.innerHTML=Array.from(byId('category').options ?? []).filter(option=>option.value && option.value !== 'Outros').map(option=>'<a class="button" href="?categoria='+encodeURIComponent(option.value)+'#catalogo">'+safe(option.text)+'</a>').join('');
@@ -395,11 +395,10 @@ function matchesCapacity(item) {
 function renderCatalog() {
   const query = normalize(byId('search').value.trim());
   const category = byId('category').value;
-  const store = byId('store').value;
   const order = byId('sort-order').value;
   const brandSelect=byId('brand-filter');
   const oldBrand=brandSelect.value;
-  const scope=items.filter(item => hasCatalogPhoto(item) && (!store || item.store === store) && (!category || item.category === category));
+  const scope=items.filter(item => hasCatalogPhoto(item) && (!category || item.category === category));
   const brands=[...new Set(scope.map(item=>item.brand).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
   brandSelect.innerHTML='<option value="">Todas as marcas</option>'+brands.map(brand=>'<option value="'+safe(brand)+'">'+safe(brand)+'</option>').join('');
   brandSelect.value=brands.includes(oldBrand) ? oldBrand : '';
@@ -429,12 +428,11 @@ function renderCatalog() {
 function resetCatalog() { pageLimit = pageSize; renderCatalog(); }
 byId('search').addEventListener('input',resetCatalog);
 byId('category').addEventListener('change',resetCatalog);
-byId('store').addEventListener('change',resetCatalog);
 byId('sort-order').addEventListener('change',resetCatalog);
 byId('brand-filter').addEventListener('change',resetCatalog);
 byId('stock-filter').addEventListener('change',resetCatalog);
 byId('reset-filters').addEventListener('click',()=>{
-  for (const id of ['search','category','store','sort-order','brand-filter']) byId(id).value='';
+  for (const id of ['search','category','sort-order','brand-filter']) byId(id).value='';
   byId('stock-filter').checked=false;
   byId('favorites-only').checked = false;
   byId('capacity-filter').value = '';
@@ -452,7 +450,7 @@ const featuredBrands = ['Ignite','Elf Bar','Lost Mary','Vaporesso'].filter(brand
 shortcuts.innerHTML += featuredBrands.map(brand => '<a class="button" href="?marca='+encodeURIComponent(brand)+'#catalogo">'+safe(brand)+'</a>').join('');
 byId('capacity-filter').addEventListener('change', resetCatalog);
 byId('favorites-only').addEventListener('change', resetCatalog);
-const selectionFields = {busca:'search', categoria:'category', marca:'brand-filter', fonte:'store', faixa:'capacity-filter', ordem:'sort-order'};
+const selectionFields = {busca:'search', categoria:'category', marca:'brand-filter', faixa:'capacity-filter', ordem:'sort-order'};
 function selectionLink() {
   const base = location.protocol === 'file:' ? 'https://betinho-da-montanha-0364.github.io/bubassaurovapes/' : location.href;
   const link = new URL(base);
